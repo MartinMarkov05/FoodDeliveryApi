@@ -1,0 +1,245 @@
+.register-form {
+    display: flex;
+    flex-direction: column; /* This stacks them one above the other */
+    gap: 15px; /* Adds space between the rows */
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.register-form input, 
+.register-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.register-btn {
+    background-color: #ff4500;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.register-btn:hover {
+    background-color: #e03e00;
+}
+
+.requirements-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 5px;
+    font-size: 0.85rem;
+}
+
+.requirements-list li {
+    transition: color 0.3s;
+}
+
+.invalid { color: #cc0000; }
+.invalid::before { content: "✖ "; }
+
+.valid { color: #008000; }
+.valid::before { content: "✔ "; }
+
+/* Hide the list by default */
+#passwordRequirements {
+    display: none;
+    list-style: none;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 0.85rem;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: #fafafa;
+}
+/* Изисквания за паролата */
+.requirements-list {
+    display: none; /* Скрити по подразбиране, JavaScript ще ги покаже */
+    list-style: none;
+    padding: 10px;
+    margin-top: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.requirements-list li {
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+/* Цветове за валидация */
+.requirements-list li.invalid {
+    color: #a1a1a1;
+}
+
+.requirements-list li.invalid::before {
+    content: "○ ";
+}
+
+.requirements-list li.valid {
+    color: #27ae60;
+    font-weight: 600;
+}
+
+.requirements-list li.valid::before {
+    content: "✓ ";
+}
+
+/* Стилизиране на Select полето, за да съвпада с Input */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+/* 1. Общият контейнер, който ти липсваше */
+.create-form-wrapper {
+    max-width: 500px; /* Малко по-широко за регистрация */
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.create-form-wrapper h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* 2. Твоята форма, адаптирана към стила */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #444;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* 3. Входове и селекти (използваме твоите padding и font, но добавяме стила) */
+.register-form input, 
+.register-form select {
+    padding: 12px 15px;
+    border: 1px solid #dfe6e9;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: #fcfcfc;
+    transition: all 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.register-form input:focus, 
+.register-form select:focus {
+    outline: none;
+    border-color: #e67e22;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+}
+
+/* 4. Бутонът - използваме твоя цвят или оранжевия за консистенция */
+.register-btn {
+    background-color: #e67e22; /* Смених го на оранжево за еднаквост, но можеш да върнеш #ff4500 */
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.register-btn:hover {
+    background-color: #d35400;
+    transform: translateY(-1px);
+}
+
+/* 5. Изисквания за паролата - твоята логика с нов дизайн */
+#passwordRequirements {
+    display: none; /* Контролира се от JS */
+    list-style: none;
+    padding: 15px;
+    margin-top: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    border: 1px solid #eee;
+}
+
+.requirements-list li {
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+/* Цветове за статус (използваме твоето .invalid/.valid) */
+.invalid { color: #a1a1a1; }
+.invalid::before { content: "○ "; }
+
+.valid { 
+    color: #27ae60 !important; 
+    font-weight: 600; 
+}
+.valid::before { content: "✓ "; }
+
+/* Специално за Select-а */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636e72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+.btn-save {
+    width: 100%;
+    background-color: #e67e22;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+}
+
+.btn-save:hover {
+    background-color: #d35400;
+    box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-save:active {
+    transform: translateY(1px);
+}

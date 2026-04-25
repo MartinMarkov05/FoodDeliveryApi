@@ -1,0 +1,159 @@
+@using FoodDeliveryApi.Models
+@{
+    ViewData["Title"] = "Food Delivery";
+    @model FoodDeliveryApi.Models.Restaurant
+}
+@{
+    Layout = "_Layout";
+}
+<link rel="stylesheet" href="/css/MenuPage.css">
+@if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == Model.OwnerId)
+{
+    <div class="owner-dashboard-bar">
+        <a asp-controller="Restaurant"  asp-action="IncomingOrders" asp-route-restaurantId="@Model.Id" class="btn-dashboard">
+            <i class="fas fa-list-ul"></i> Incoming Orders
+              @await Component.InvokeAsync("Badge", new { badgeType = "Incoming", restaurantId = Model.Id })
+        </a>
+        <a asp-controller="Restaurant" asp-action="Edit" asp-route-id="@Model.Id" class="btn-dashboard">
+            <i class="fas fa-edit"></i> Edit Restaurant Info
+        </a>
+    </div>
+}
+
+<div class="restaurant-header">
+    <h1>@Model.Name Menu</h1>
+    <img src="@Model.ImageUrl" id="img" alt="@Model.Name" />
+    <p class="desc">@Model.Description</p>
+    <p><strong>Working time:</strong> @Model.WorkTime</p>
+</div>
+
+<hr />
+
+<div class="menu-header">
+<div class="menu-controls">
+        <h2>Menu</h2>
+
+            <button id="filterToggle" class="btn-filter">
+               <i class="fas fa-filter"></i>
+            </button>
+
+            
+      <div id="categoryBar" class="category-bar">
+        <button asp-action="Filter" class="category-item active" data-category="all">All</button>
+        <button class="category-item"  data-category="Main Course">Main Course</button>
+        <button class="category-item" data-category="Starters">Starters</button>
+        <button class="category-item" data-category="Drinks">Drinks</button>
+        <button class="category-item" data-category="Dessert">Dessert</button>
+    </div>
+</div>
+@if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == Model.OwnerId)
+            {
+                <a asp-controller="Menu" asp-action="Add" asp-route-restaurantId="@Model.Id" class="btn-add-item">
+                    <i class="fas fa-plus"></i> Add New Dish
+                </a>
+            }
+</div>
+
+
+
+<div class="menu-items">
+    @foreach (var item in Model.MenuItems)
+    {
+        <div class="menu-card" data-category="@item.Category">
+    <div class="menu-info-left">
+        <img src="@item.ImageUrl" alt="@item.Name" class="menu-img" />
+        
+        <div class="menu-text-stack">
+            <h4 class="menu-name">@item.Name</h4>
+            <p>@item.Description</p>
+            <span class="menu-price">@item.Price лв.</span>
+
+        </div>
+    </div>
+    
+    <div class="menu-actions">
+        @if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == Model.OwnerId)
+        {
+            <a asp-controller="Menu" asp-action="Edit" asp-route-id="@item.Id" class="edit-link">Edit</a>
+            <a asp-controller="Menu" asp-action="Delete" asp-route-id="@item.Id" class="delete-link text-danger"
+            onclick="return confirm('Are you sure you want to delete @item.Name?');">Delete</a>
+        }
+        else
+        {
+           <form asp-controller="Order" asp-action="Create" method="post">
+    <input type="hidden" name="menuItemId" value="@item.Id" />
+    <button type="submit" class="btn-order">Add to Cart</button>
+</form>
+        }
+    </div>
+</div>
+    }
+</div>
+   
+
+@section Scripts {
+   <script>
+   
+        // 1. Елементи
+        const filterToggle = document.getElementById("filterToggle");
+        const categoryBar = document.getElementById("categoryBar");
+        const categoryButtons = document.querySelectorAll(".category-item");
+        const menuCards = document.querySelectorAll(".menu-card");
+
+        // 2. Показване/Скриване на лентата с филтри
+       filterToggle.addEventListener("click", function() {
+    categoryBar.classList.toggle("show");
+    
+    // Вземаме иконата вътре в бутона
+    const icon = this.querySelector("i");
+    
+    if (categoryBar.classList.contains("show")) {
+        // Сменяме на Х (Close)
+        icon.className = "fas fa-times";
+        this.style.background = "#f8f9fa"; // Остава си стандартния сив/бял фон
+        this.style.color = "#333";
+    } else {
+        // Сменяме обратно на Фуния (Filter)
+        icon.className = "fas fa-filter";
+        this.style.background = "#f8f9fa";
+        this.style.color = "#333";
+    }
+});
+
+        // 3. Логика за филтриране
+        categoryButtons.forEach(btn => {
+            btn.addEventListener("click", function() {
+                // Визуално превключване на активния бутон
+                categoryButtons.forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+
+                const selectedCategory = this.getAttribute("data-category");
+
+                menuCards.forEach(card => {
+                    const cardCategory = card.getAttribute("data-category");
+
+                    if (selectedCategory === "all" || cardCategory === selectedCategory) {
+                        card.style.display = "flex";
+                        // Малък delay за плавност
+                        setTimeout(() => { card.style.opacity = "1"; }, 10);
+                    } else {
+                        card.style.display = "none";
+                        card.style.opacity = "0";
+                    }
+                });
+            });
+        });
+
+
+
+        // Проверка дали има останали видими карти
+const visibleCards = document.querySelectorAll('.menu-card[style*="display: flex"]');
+const noMatchMsg = document.getElementById("no-match-message");
+
+if (visibleCards.length === 0) {
+    noMatchMsg.style.display = "block";
+} else {
+    noMatchMsg.style.display = "none";
+}
+</script>
+}

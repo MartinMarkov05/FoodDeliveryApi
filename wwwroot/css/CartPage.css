@@ -1,0 +1,482 @@
+/* Контейнер на количката */
+.cart-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.cart-header {
+    border-bottom: 2px solid #f4f4f4;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Стил за таблицата/списъка с продукти */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th {
+    text-align: left;
+    color: #888;
+    font-weight: 500;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item {
+    border-bottom: 1px solid #f9f9f9;
+    transition: background 0.2s;
+}
+
+.cart-item:hover {
+    background: #fcfcfc;
+}
+
+.cart-item td {
+    padding: 15px 10px;
+    vertical-align: middle;
+}
+
+/* Информация за продукта */
+.cart-product-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+/* Количество и Цени */
+.cart-quantity {
+    font-weight: 500;
+    background: #eee;
+    padding: 4px 12px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+.cart-price {
+    font-weight: 600;
+    color: #2ecc71; /* Зелено за цената */
+}
+
+/* Секция за обща сума */
+.cart-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    text-align: right;
+    border: 1px solid #f0f0f0;
+}
+
+.total-label {
+    font-size: 1.1rem;
+    color: #777;
+}
+
+.total-amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #e67e22; /* Оранжево като твоя бранд */
+    margin-left: 10px;
+}
+
+/* Бутон за завършване на поръчката */
+.btn-checkout {
+    display: inline-block;
+    background: #e67e22;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background: #d35400;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+}
+
+/* Празен количка стил */
+.empty-cart-msg {
+    text-align: center;
+    padding: 50px;
+}
+
+.empty-cart-msg i {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+/* Контроли за количество */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 5px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.btn-qty {
+    background: white;
+    border: 1px solid #ddd;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-qty:hover {
+    background: #e67e22;
+    color: white;
+    border-color: #e67e22;
+}
+
+.qty-value {
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Бутон за премахване (X) */
+.btn-remove {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-remove:hover {
+    color: #e74c3c; /* Става червено при посочване */
+    transform: scale(1.2);
+}
+
+.delivery-details {
+    margin-top: 40px;
+    padding: 25px;
+    background: #fdfdfd;
+    border-top: 2px solid #eee;
+    border-radius: 0 0 12px 12px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit; /* Важно: textarea понякога ползва различен шрифт по подразбиране */
+    box-sizing: border-box;
+}
+
+textarea.form-control {
+    resize: none; /* ТОВА ЗАБРАНЯВА РАЗТЯГАНЕТО */
+    min-height: 80px; /* Фиксирана височина, за да е удобно за писане */
+}
+
+.form-control:focus {
+    border-color: #e67e22;
+    outline: none;
+}
+
+.final-checkout-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-display {
+    text-align: left;
+}
+
+.btn-checkout-final {
+    background: #e67e22;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-checkout-final:hover {
+    background: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+}
+
+.success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.success-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: #2ecc71; /* Хубаво зелено */
+    margin-bottom: 20px;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.order-number {
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.status-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.status-badge {
+    background: #e67e22;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.order-summary-mini {
+    text-align: left;
+    margin-bottom: 30px;
+    border-left: 3px solid #eee;
+    padding-left: 15px;
+}
+
+.order-summary-mini h3 {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.order-summary-mini p {
+    margin: 3px 0;
+    color: #777;
+}
+
+.success-actions {
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+}
+
+.btn-home, .btn-orders {
+    padding: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-home {
+    background: #e67e22;
+    color: white;
+}
+
+.btn-home:hover {
+    background: #d35400;
+}
+
+.btn-orders {
+    background: #f1f1f1;
+    color: #555;
+}
+
+.btn-orders:hover {
+    background: #e1e1e1;
+}
+
+.empty-cart-container {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 15px;
+}
+
+.empty-cart-icon {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.empty-cart-container h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.empty-cart-container p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.btn-go-shopping {
+    display: inline-block;
+    background: #e67e22;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-go-shopping:hover {
+    background: #d35400;
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+}
+
+/* Прогрес бар стилове */
+.order-tracker {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0;
+    position: relative;
+}
+
+.tracker-line {
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+.tracker-step {
+    z-index: 2;
+    text-align: center;
+    width: 80px;
+}
+
+.step-icon {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border: 3px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    transition: 0.3s;
+    color: #ccc;
+}
+
+.tracker-step.completed .step-icon {
+    border-color: #2ecc71;
+    color: #2ecc71;
+    background: #f0fff4;
+}
+
+.tracker-step.completed p {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+/* Списък с продукти */
+.order-items-list {
+    text-align: left;
+    margin-top: 25px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.total-row {
+    border-bottom: none;
+    border-top: 2px solid #333;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}

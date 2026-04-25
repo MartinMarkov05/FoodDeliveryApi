@@ -1,0 +1,128 @@
+@model FoodDeliveryApi.Models.Order
+<link rel="stylesheet" href="/css/CartPage.css">
+@* 1. ПРОВЕРКА НАЙ-ОТГОРЕ (Early Return) *@
+@if (Model == null || !Model.OrderItems.Any())
+{
+    <div class="cart-container">
+        <div class="empty-cart-container">
+            <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn-go-shopping">Start Shopping</a>
+        </div>
+    </div>
+    
+    // Спираме изпълнението на останалия код в този файл
+    return; 
+}
+<div class="cart-container">
+    <div class="cart-header">
+        <h2><i class="fas fa-shopping-basket"></i> Your Cart</h2>
+        <span>Order #@Model.Id</span>
+    </div>
+    <table class="cart-table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th></th> </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr class="cart-item" id="row-@item.Id">
+                <td>
+                    <div class="cart-product-info">
+                        <img src="@item.MenuItem.ImageUrl" class="cart-item-img" />
+                        <p class="cart-item-name">@item.MenuItem.Name</p>
+                    </div>
+                </td>
+                <td>
+                    <div class="quantity-controls">
+                        <button class="btn-qty" onclick="updateQty(@item.Id, -1)">-</button>
+                        <span id="qty-@item.Id" class="qty-value">@item.Quantity</span>
+                        <button class="btn-qty" onclick="updateQty(@item.Id, 1)">+</button>
+                    </div>
+                </td>
+                <td class="cart-price">@item.Price лв.</td>
+                <td>
+                    <button class="btn-remove" onclick="removeItem(@item.Id)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+  <div class="delivery-details">
+    <h3><i class="fas fa-truck"></i> Delivery Information</h3>
+    
+    <form asp-action="SendOrder" method="post">
+        <input type="hidden" name="orderId" value="@Model?.Id" />
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>First Name</label>
+                <input name="FirstName" class="form-control" value="@Model?.FirstName" required />
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input name="LastName" class="form-control" value="@Model?.LastName" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input name="Phone" type="tel" class="form-control" value="@Model?.Phone" required />
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="Address" class="form-control" rows="2" required>@Model?.Address</textarea>
+        </div>
+
+        <div class="final-checkout-section">
+            <div class="total-display">
+                <span class="total-label">Total Amount:</span>
+                <span class="total-amount">@Model?.OrderItems.Sum(x => x.Quantity * x.Price).ToString("F2") лв.</span>
+            </div>
+            <button type="submit" class="btn-checkout-final">Confirm & Order Now</button>
+        </div>
+    </form>
+</div>
+
+</div>
+
+<script>
+    // Функция за премахване на продукт
+    function removeItem(orderItemId) {
+        if (!confirm("Are you sure?")) return;
+
+        fetch(`/Order/RemoveItem/${orderItemId}`, { method: 'POST' })
+            .then(res => {
+                if (res.ok) {
+                    document.getElementById(`row-${orderItemId}`).remove();
+                    location.reload(); // Презареждаме за обновяване на тотала (най-лесния начин)
+                }
+            });
+    }
+
+    // Функция за промяна на количеството
+    function updateQty(orderItemId, change) {
+        const qtyElement = document.getElementById(`qty-${orderItemId}`);
+        let newQty = parseInt(qtyElement.innerText) + change;
+
+        if (newQty < 1) return; // Не позволяваме по-малко от 1
+
+        fetch(`/Order/UpdateQuantity?id=${orderItemId}&qty=${newQty}`, { method: 'POST' })
+            .then(res => {
+                if (res.ok) {
+                    qtyElement.innerText = newQty;
+                    location.reload(); // Обновяваме тотала
+                }
+            });
+    }
+</script>

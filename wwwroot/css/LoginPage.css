@@ -1,0 +1,77 @@
+/* Контейнер за формите */
+.create-form-wrapper {
+    max-width: 400px; /* Малко по-тясна за логин */
+    margin: 60px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.create-form-wrapper h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+/* Полета и Етикети */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dfe6e9;
+    border-radius: 10px;
+    background-color: #fcfcfc;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #e67e22;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
+}
+
+/* Бутон */
+.btn-save {
+    width: 100%;
+    background-color: #e67e22;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+}
+
+.btn-save:hover {
+    background-color: #d35400;
+    box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-save:active {
+    transform: translateY(1px);
+}

@@ -1,0 +1,286 @@
+
+#img {
+   width: auto;      /* Снимката сама определя ширината си */
+    max-width: 100%;  /* Но не излиза от екрана */
+    max-height: 250px; /* Ограничаваме само височината, за да не е огромна */
+    height: auto;     /* Поддържа пропорциите автоматично */
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 10px; /* Лека сянка */
+}
+.menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Самата карта */
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    /* Увеличен padding за повече обем */
+    padding: 25px; 
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* Минимална височина, за да са еднакви всички карти */
+    min-height: 150px;
+}
+
+/* Лявата част: Снимка + Текстов блок */
+.menu-info-left {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* ТОВА определя разстоянието между снимката и текста */
+    flex-grow: 1; /* Позволява на тази секция да заеме мястото до бутоните */
+}
+
+/* Снимката на ястието */
+.menu-img {
+   width: 150px; /* Беше 100px */
+    height: 120px; /* Беше 80px */
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;/* Пречи на снимката да се свива */
+}
+
+/* Вертикалното подреждане на името и цената */
+.menu-text-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    /* Увеличен padding за повече обем */
+    padding: 25px; 
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* Минимална височина, за да са еднакви всички карти */
+    min-height: 150px; 
+}
+
+/* По-голяма снимка на ястието */
+.menu-img {
+    width: 150px; /* Беше 100px */
+    height: 120px; /* Беше 80px */
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* Увеличени шрифтове */
+.menu-name {
+    margin: 0;
+    font-size: 1.5rem; /* По-голямо заглавие */
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.menu-price {
+    font-size: 1.2rem; /* По-голяма цена */
+    color: #e67e22;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+
+.btn-order {
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-order:hover {
+    background-color: #d35400;
+}
+
+
+.btn-dashboard {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+.btn-add-item {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.owner-dashboard-bar {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    border: 1px dashed #e67e22;
+}
+
+/* Общ стил за всички бутони в действията */
+.menu-actions a, .menu-actions button {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+    min-width: 80px;
+}
+
+/* Стил за Edit (Зелен) */
+.edit-link {
+    background-color: #27ae60;
+    color: white !important; /* !important гарантира, че ще презапише цветовете на стандартните линкове */
+    margin-right: 5px;
+}
+
+.edit-link:hover {
+    background-color: #219150;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+/* Стил за Delete (Червен) */
+.delete-link {
+    background-color: #e74c3c;
+    color: white !important;
+}
+
+.delete-link:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+/* Стил за Add to Cart (Оранжев/Син по избор) */
+.btn-order {
+    background-color: #e67e22;
+    color: white;
+}
+
+.btn-order:hover {
+    background-color: #d35400;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between; /* Заглавие/Филтри вляво, Add бутон вдясно */
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.menu-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Разстояние между Menu, Бутона и Категориите */
+}
+
+.menu-controls h2 {
+    margin: 0;
+}
+
+.btn-filter {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    width: 40px;  /* Еднаква ширина и височина */
+    height: 40px;
+    border-radius: 50%; /* Прави го идеален кръг */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Пречи на бутона да се свива */
+}
+
+.btn-filter:hover {
+    background: #e9ecef;
+    transform: scale(1.05); /* Леко пулсиране при посочване */
+}
+
+
+/* Когато се добави клас .show чрез JS */
+/* Начално състояние - скрито */
+.category-bar {
+    display: flex;
+    gap: 10px;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Това прави анимацията настрани */
+    white-space: nowrap;
+    align-items: center;
+}
+
+.category-item {
+    background-color: white;       /* Бял фон */
+    border: 1px solid #e67e22;     /* Оранжева рамка */
+    color: #e67e22;                /* Оранжев текст */
+    padding: 6px 18px;
+    border-radius: 20px;           /* Заоблени краища */
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Състояние при кликнат бутон */
+.category-bar.show {
+    max-width: 1000px; /* Достатъчно голямо, за да се разпъне */
+    opacity: 1;
+    margin-left: 10px;
+}
+
+.category-item.active, .category-item:hover {
+    background: #e67e22;
+    color: white;
+}
+
+/* Универсален стил за всички кръгли badge-ове */
+.dot-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background-color: #ff4b2b; /* Червен цвят */
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Правим родителските елементи относителни, за да не "бяга" badge-а */
+.cart-wrapper, .btn-dashboard {
+    position: relative !important;
+}

@@ -1,0 +1,193 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff4500;
+    color: white;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+}
+
+.nav-left, .nav-center, .nav-right {
+    display: flex;
+    align-items: center;
+
+}
+
+.nav-left i, .nav-right i {
+    font-size: 24px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.nav-center {
+    font-size: 24px;
+    font-weight: bold;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.main {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.restaurants {
+
+    display: flex;
+    flex-direction: column; /* vertical stacking */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.restaurant-card {
+    text-decoration: none !important;
+    color: inherit;
+    display: flex; /* horizontal layout */
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+    width: 100%;
+    height: 150px;
+}
+
+.restaurant-card,
+.restaurant-card * {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+.restaurant-card:hover {
+    transform: scale(1.02);
+}
+
+.restaurant-card img {
+    width: 200px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.restaurant-info h3 {
+    margin: 0 0 5px 0;
+}
+
+.restaurant-info p {
+    margin: 0 0 10px 0;
+    color: #555;
+}
+
+.restaurant-info span {
+    font-size: 14px;
+    color: #888;
+}
+
+.nav-right{
+    justify-content: flex-end;
+    gap: 20px;
+}
+/* 1. Reset all link states in the nav-right to be white and clean */
+.nav-right a, 
+.nav-right a:link, 
+.nav-right a:visited, 
+.nav-right a:active {
+    color: white !important;
+    text-decoration: none !important;
+    outline: none !important;
+    display: inline-flex;
+    align-items: center;
+    
+
+}
+
+/* 2. Style the icons inside those links */
+.nav-right a i {
+    color: white !important;
+    font-size: 24px;
+    margin: 0 10px;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+/* 3. Handle the hover state for both the link and the icon */
+.nav-right a:hover i {
+    color: #ffd700 !important; /* Gold hover effect */
+}
+
+.cart-wrapper {
+    position: relative; /* Правим го отправна точка за badge-а */
+    display: inline-block;
+    padding: 10px;
+}
+
+.cart-wrapper .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff4b2b;
+    color: white;
+    
+    /* ТАЙНАТА НА КРЪГА: */
+    width: 20px;           /* Фиксирана ширина */
+    height: 20px;          /* Фиксирана височина, същата като ширината */
+    line-height: 16px;     /* Центрира текста вертикално (височина минус бордера) */
+    display: flex;         /* Използваме flex за перфектно центриране */
+    align-items: center;
+    justify-content: center;
+    
+    border-radius: 50%;    /* Прави го кръг */
+    font-size: 11px;
+    font-weight: bold;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Оптимално за иконата */
+.cart-wrapper i {
+    font-size: 1.4rem;
+    color: #333;
+}
+
+/* Универсален стил за всички кръгли badge-ове */
+.dot-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background-color: #ff4b2b; /* Червен цвят */
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Правим родителските елементи относителни, за да не "бяга" badge-а */
+.cart-wrapper, .btn-dashboard {
+    position: relative !important;
+}

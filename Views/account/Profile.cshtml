@@ -1,0 +1,112 @@
+@using FoodDeliveryApi.Models
+@model FoodDeliveryApi.Models.ApplicationUser
+@{
+    Layout = "_Layout";
+}
+<link rel="stylesheet" href="/css/ProfilePage.css">
+
+<div class="container">
+    <h1>@Model.UserName</h1>
+    <div class="profile-info">
+        <div class="label">Name:</div>
+        <div class="value">@Model.FirstName  @Model.LastName</div>
+
+        <div class="label">Email:</div>
+        <div class="value">@Model.Email</div>
+
+        <div class="label">Phone:</div>
+        <div class="value">@Model.PhoneNumber</div>
+
+        <div class="label">Address:</div>
+        <div class="value">@Model.Address</div>
+    </div>
+
+    @{if(User.IsInRole("Owner")){
+        <h2>Your restaurants</h2>
+    }else{
+        <h2>Order History</h2>
+    }}
+    @{
+        if(User.IsInRole("Owner")){
+
+             <div class="restaurants">
+        @{
+            foreach(Restaurant rest in Model.Restaurants){
+            <a class="restaurant-card" href="/Menu/Menu/@rest.Id">
+                <img src="@rest.ImageUrl" alt="Profile Pic">
+                <div class="restaurant-info">
+                    <h3>@rest.Name</h3>
+                    <p>@rest.Description</p>
+                    <p>@rest.Address</p>
+                    <span>Open: @rest.WorkTime</span>
+                </div>
+            </a>
+            }
+        }
+        
+    </div>
+           
+      
+        }else{
+            <div class="orders">
+                @{
+                    <div class="orders">
+    @{
+        // Филтрираме само поръчките, които не са в количка (Status != "Pending")
+        var validOrders = Model.Orders.Where(o => o.Status != "Pending").OrderByDescending(o => o.CreatedAt);
+        
+        if (!validOrders.Any())
+        {
+            <p class="text-muted">You haven't placed any orders yet.</p>
+        }
+        else
+        {
+            foreach (Order order in validOrders)
+            {
+                <div class="order-card-compact @(order.Status == "Delivered" ? "status-completed" : "status-active")">
+                    <div class="order-main-info">
+                        <div class="order-header-row">
+                            <span class="order-id">#@order.Id</span>
+                            <span class="order-date">@order.CreatedAt.ToString("dd MMM, HH:mm")</span>
+                        </div>
+                        
+                        <div class="order-details-row">
+                            <span class="order-items-count">
+                                <i class="fas fa-utensils"></i> @order.OrderItems.Count items
+                            </span>
+                            <span class="order-total-price">
+                                @order.OrderItems.Sum(i => i.Price * i.Quantity).ToString("F2") лв.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="order-status-section">
+                        <span class="status-pill @order.Status.ToLower()">@order.Status</span>
+                        <a href="/Order/Success/@order.Id" class="view-order-btn">Details</a>
+                    </div>
+                </div>
+            }
+        }
+    }
+</div>
+                }
+            </div>
+        }
+    }
+   
+</div>
+@{
+    if(User.IsInRole("Owner")){
+         <div class="addRestaurant-wrapper">
+    <a asp-controller="Restaurant" asp-action="Create" class="addRestaurant-btn">
+        <i class="fas fa-plus"></i> Add Restaurant
+    </a>
+</div>
+    }
+}
+ <div class="logout-wrapper">
+    <a asp-controller="Account" asp-action="Logout" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+

@@ -1,0 +1,104 @@
+@{
+    Layout = "_Layout";
+}
+<link rel="stylesheet" href="/css/RegisterPage.css">
+<div class="create-form-wrapper">
+    <h2>Register</h2>
+
+    <form method="post" asp-controller="Account" asp-action="Register" class="register-form">
+
+          <div class="form-group">
+            <label>First name</label>
+            <input name="firstName" class="form-control" placeholder="Choose a username" required />
+        </div>
+
+          <div class="form-group">
+            <label>Last name</label>
+            <input name="lastName" class="form-control" placeholder="Choose a username" required />
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input name="email" type="email" class="form-control" placeholder="email@example.com" required />
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input name="password" type="password" id="passwordInput" class="form-control" placeholder="••••••••" required />
+            
+            <ul id="passwordRequirements" class="requirements-list">
+                <li id="length" class="invalid">At least 6 characters</li>
+                <li id="uppercase" class="invalid">One uppercase letter</li>
+                <li id="lowercase" class="invalid">One lowercase letter</li>
+                <li id="number" class="invalid">One number</li>
+                <li id="special" class="invalid">One special character (!#$)</li>
+            </ul>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input name="phoneNumber" type="tel" class="form-control" placeholder="+359..." />
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <input name="address" class="form-control" placeholder="Your full address" />
+        </div>
+
+        <div class="form-group">
+            <label>Register as</label>
+            <select name="role" class="form-control">
+                <option value="Client">Client (Order Food)</option>
+                <option value="Owner">Owner (Manage Restaurants)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-save">Create Account</button>
+    </form>
+</div>
+
+<script>
+    const passwordInput = document.getElementById('passwordInput');
+    const requirementsList = document.getElementById('passwordRequirements');
+    
+    const requirements = {
+        length: document.getElementById('length'),
+        uppercase: document.getElementById('uppercase'),
+        lowercase: document.getElementById('lowercase'),
+        number: document.getElementById('number'),
+        special: document.getElementById('special')
+    };
+
+    // --- NEW: Show/Hide Logic ---
+    
+    // Show when user clicks into the input
+    passwordInput.addEventListener('focus', () => {
+        requirementsList.style.display = 'block';
+    });
+
+    // Hide when user clicks elsewhere
+    passwordInput.addEventListener('blur', () => {
+        requirementsList.style.display = 'none';
+    });
+
+    // --- Existing Validation Logic ---
+    passwordInput.addEventListener('input', () => {
+        const value = passwordInput.value;
+
+        updateStatus(requirements.length, value.length >= 6);
+        updateStatus(requirements.uppercase, /[A-Z]/.test(value));
+        updateStatus(requirements.lowercase, /[a-z]/.test(value));
+        updateStatus(requirements.number, /[0-9]/.test(value));
+        updateStatus(requirements.special, /[^A-Za-z0-9]/.test(value));
+    });
+
+    function updateStatus(element, isValid) {
+        if (isValid) {
+            element.classList.remove('invalid');
+            element.classList.add('valid');
+        } else {
+            element.classList.remove('valid');
+            element.classList.add('invalid');
+        }
+    }
+</script>

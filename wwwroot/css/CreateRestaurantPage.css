@@ -1,0 +1,71 @@
+/* Центриране на формата на страницата */
+.create-form-wrapper {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.create-form-wrapper h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Стилизиране на групите и етикетите */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #636e72;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+/* Стилизиране на самите полета */
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Важно за ширината */
+}
+
+.form-control:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: #e67e22; /* Оранжев цвят за храна */
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+}
+
+/* Стилизиране на бутона */
+.btn-save {
+    width: 100%;
+    background-color: #e67e22;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.btn-save:hover {
+    background-color: #d35400;
+}
+
+.btn-save:active {
+    transform: scale(0.98);
+}
