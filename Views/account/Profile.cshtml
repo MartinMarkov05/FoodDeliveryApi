@@ -52,7 +52,7 @@
                 @{
                     <div class="orders">
     @{
-        // Филтрираме само поръчките, които не са в количка (Status != "Pending")
+       
         var validOrders = Model.Orders.Where(o => o.Status != "Pending").OrderByDescending(o => o.CreatedAt);
         
         if (!validOrders.Any())

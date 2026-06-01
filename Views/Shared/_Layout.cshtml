@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="/css/HomePage.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-left"><i class="fas fa-bars"></i></div>
@@ -14,23 +16,22 @@
 
         <div class="nav-right">
 
-             @if (User.Identity.IsAuthenticated)
-             {
-                <a  asp-controller="Account" asp-action="Profile" style="color: white !important; text-decoration: none !important;">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Profile"
+                   style="color: white !important; text-decoration: none !important;">
                     <i class="fas fa-user white-icon"></i>
                 </a>
-
-             }
-             else
-             {
+            }
+            else
+            {
                 <a href="/Account/Login">Login</a>
-               
-             }
-           
-           <a asp-controller="Order" asp-action="Cart" class="cart-wrapper">
-    <i class="fas fa-shopping-cart"></i>
-    @await Component.InvokeAsync("Badge", new {badgeType = "Cart"})
-</a>
+            }
+
+            <a asp-controller="Order" asp-action="Cart" class="cart-wrapper">
+                <i class="fas fa-shopping-cart"></i>
+                @await Component.InvokeAsync("Badge", new { badgeType = "Cart" })
+            </a>
 
         </div>
 
@@ -42,4 +43,5 @@
     </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>

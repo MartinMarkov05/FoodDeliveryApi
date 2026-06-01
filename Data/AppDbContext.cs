@@ -17,7 +17,6 @@ namespace FoodDeliveryApi.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Optional: default value for Order status
             modelBuilder.Entity<Order>()
                 .Property(o => o.Status)
                 .HasDefaultValue("Pending");

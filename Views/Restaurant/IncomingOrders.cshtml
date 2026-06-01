@@ -22,25 +22,25 @@
             <div class="column-header">NEW (@Model.Count(o => o.Status == "Placed"))</div>
             @foreach (var order in Model.Where(o => o.Status == "Placed"))
             {
-             <div class="order-card pulse" id="card-@order.Id">
-        <div class="card-top">
-            <span class="order-id">#@order.Id</span>
-            <span class="order-time">@order.CreatedAt.ToString("HH:mm")</span>
-        </div>
-        <div class="customer-info">
-            <strong>@order.FirstName @order.LastName</strong>
-            <p><i class="fas fa-phone"></i> @order.Phone</p>
-        </div>
-        <div class="items-list">
-            @foreach (var item in order.OrderItems)
-            {
-                <div class="item">@item.Quantity x @item.MenuItem.Name</div>
-            }
-        </div>
-        <button type="button" class="btn-action accept" onclick="acceptOrder(@order.Id)">
-            ACCEPT ORDER
-        </button>
-    </div>
+                <div class="order-card pulse" id="card-@order.Id">
+                    <div class="card-top">
+                        <span class="order-id">#@order.Id</span>
+                        <span class="order-time">@order.CreatedAt.ToString("HH:mm")</span>
+                    </div>
+                    <div class="customer-info">
+                        <strong>@order.FirstName @order.LastName</strong>
+                        <p><i class="fas fa-phone"></i> @order.Phone</p>
+                    </div>
+                    <div class="items-list">
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <div class="item">@item.Quantity x @item.MenuItem.Name</div>
+                        }
+                    </div>
+                    <button type="button" class="btn-action accept" onclick="acceptOrder(@order.Id)">
+                        ACCEPT ORDER
+                    </button>
+                </div>
             }
         </div>
 
@@ -58,12 +58,10 @@
                         <p>@order.Address</p>
                     </div>
                     <div class="order-card active" id="card-@order.Id">
-            <button type="button" 
-                    class="btn-action ready" 
-                    onclick="completeOrder(@order.Id)">
-                READY FOR PICKUP
-            </button>
-        </div>
+                        <button type="button" class="btn-action ready" onclick="completeOrder(@order.Id)">
+                            READY FOR PICKUP
+                        </button>
+                    </div>
                 </div>
             }
         </div>
@@ -86,81 +84,70 @@
 <script>
 
 
-function acceptOrder(orderId) {
-    const token = document.getElementById("RequestVerificationToken").value;
-    const formData = new FormData();
-    formData.append("orderId", orderId);
-    formData.append("newStatus", "Preparing");
+    function acceptOrder(orderId) {
+        const token = document.getElementById("RequestVerificationToken").value;
+        const formData = new FormData();
+        formData.append("orderId", orderId);
+        formData.append("newStatus", "Preparing");
 
-    fetch('/Restaurant/UpdateStatus', {
-        method: 'POST',
-        headers: {
-            "RequestVerificationToken": token, // Добавяме защитния токен
-            "X-Requested-With": "XMLHttpRequest"
-        },
-        body: formData
-    })
-    .then(response => {
-        if (response.ok) {
-            // Намираме картата
-            const card = document.getElementById(`card-${orderId}`);
-            
-            // Намираме КОНТЕЙНЕРА вътре в колоната, където стоят картите
-            // (Ако нямаш специален div за списъка, търсим самата колона)
-            const preparingColumn = document.querySelector('.preparing-orders');
+        fetch('/Restaurant/UpdateStatus', {
+            method: 'POST',
+            headers: {
+                "RequestVerificationToken": token,
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: formData
+        })
+            .then(response => {
+                if (response.ok) {
+                    const card = document.getElementById(`card-${orderId}`);
+                    const preparingColumn = document.querySelector('.preparing-orders');
 
-            if (card && preparingColumn) {
-                // Промяна на бутона
-                const button = card.querySelector('.btn-action');
-                if(button) {
-                    button.className = "btn-action ready";
-                    button.innerText = "READY FOR PICKUP";
-                    // Тук трябва да имаш и функция completeOrder дефинирана
-                    button.onclick = () => completeOrder(orderId);
+                    if (card && preparingColumn) {
+                        const button = card.querySelector('.btn-action');
+                        if (button) {
+                            button.className = "btn-action ready";
+                            button.innerText = "READY FOR PICKUP";
+                            button.onclick = () => completeOrder(orderId);
+                        }
+                        preparingColumn.appendChild(card);
+                        card.classList.remove('pulse');
+                    }
+                } else {
+                    console.error("Server returned status:", response.status);
+                    alert("Грешка при приемане на поръчката.");
                 }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                alert("Проблем с мрежата.");
+            });
+    }
 
-                // Преместване
-                preparingColumn.appendChild(card);
-                card.classList.remove('pulse');
-            }
-        } else {
-            console.error("Server returned status:", response.status);
-            alert("Грешка при приемане на поръчката.");
-        }
-    })
-    .catch(error => {
-        console.error('Fetch error:', error);
-        alert("Проблем с мрежата.");
-    });
-}
+    function completeOrder(orderId) {
+        const formData = new FormData();
+        formData.append("orderId", orderId);
+        formData.append("newStatus", "Delivered");
+        fetch('@Url.Action("UpdateStatus", "Restaurant")', {
+            method: 'POST',
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+            body: formData
+        })
+            .then(response => {
+                if (response.ok) {
+                    const card = document.getElementById(`card-${orderId}`);
+                    const completedColumn = document.querySelector('.completed-orders');
 
-function completeOrder(orderId) {
-    const formData = new FormData();
-    formData.append("orderId", orderId);
-    formData.append("newStatus", "Delivered"); // Или "Ready", зависи какъв статус искаш
+                    if (card && completedColumn) {
+                        const button = card.querySelector('.btn-action');
+                        if (button) button.remove();
 
-    fetch('@Url.Action("UpdateStatus", "Restaurant")', {
-        method: 'POST',
-        headers: { "X-Requested-With": "XMLHttpRequest" },
-        body: formData
-    })
-    .then(response => {
-        if (response.ok) {
-            const card = document.getElementById(`card-${orderId}`);
-            const completedColumn = document.querySelector('.completed-orders');
-            
-            if (card && completedColumn) {
-                // Премахваме бутона
-                const button = card.querySelector('.btn-action');
-                if (button) button.remove();
-                
-                // Местим в последната колона
-                completedColumn.appendChild(card);
-                card.classList.replace('active', 'completed');
-            }
-        } else {
-            alert("Грешка при завършване на поръчката.");
-        }
-    });
-}
+                        completedColumn.appendChild(card);
+                        card.classList.replace('active', 'completed');
+                    }
+                } else {
+                    alert("Грешка при завършване на поръчката.");
+                }
+            });
+    }
 </script>

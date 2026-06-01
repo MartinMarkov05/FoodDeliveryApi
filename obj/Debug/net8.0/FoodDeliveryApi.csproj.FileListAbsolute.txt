@@ -413,3 +413,4 @@
 /Users/martinmarkov/Projects/FoodDeliveryApi/obj/Debug/net8.0/FoodDeliveryApi.pdb
 /Users/martinmarkov/Projects/FoodDeliveryApi/obj/Debug/net8.0/FoodDeliveryApi.genruntimeconfig.cache
 /Users/martinmarkov/Projects/FoodDeliveryApi/obj/Debug/net8.0/ref/FoodDeliveryApi.dll
+/Users/martinmarkov/Projects/FoodDeliveryApi/obj/Debug/net8.0/FoodDeliveryApi.sourcelink.json

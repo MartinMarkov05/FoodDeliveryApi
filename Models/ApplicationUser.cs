@@ -9,7 +9,6 @@ namespace FoodDeliveryApi.Models
         public string? LastName{get;set;}
         public string? Address { get; set; }
 
-        // Navigation
         public List<Order> Orders { get; set; } = new();
 
         public List<Restaurant> Restaurants { get; set; } = new();

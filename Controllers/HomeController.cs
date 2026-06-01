@@ -1,23 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
-using FoodDeliveryApi.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 
 namespace FoodDeliveryApi.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly RestaurantService _restaurantService;
 
-        public HomeController(AppDbContext context)
+        public HomeController(RestaurantService restaurantService)
         {
-            _context = context;
+            _restaurantService = restaurantService;
         }
-        
+
         [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
-            var restaurants = await _context.Restaurants.ToListAsync();
+            var restaurants = await _restaurantService.GetAllAsync();
             return View(restaurants);
         }
     }

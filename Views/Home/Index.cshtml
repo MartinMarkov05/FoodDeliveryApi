@@ -5,23 +5,23 @@
 }
 <link rel="stylesheet" href="/css/HomePage.css">
 
-    <!-- Main content -->
-    <div class="main">
-        <h2>Choose restaurant</h2>
-        <div class="restaurants">
+<div class="main">
+    <h2>Choose restaurant</h2>
+    <div class="restaurants">
         @{
-            foreach(Restaurant rest in Model){
-            <a class="restaurant-card" href="/Menu/Menu/@rest.Id">
-                <img src="@rest.ImageUrl" alt="Profile Pic">
-                <div class="restaurant-info">
-                    <h3>@rest.Name</h3>
-                    <p>@rest.Description</p>
-                    <p>@rest.Address</p>
-                    <span>Open: @rest.WorkTime</span>
-                </div>
-            </a>
+            foreach (Restaurant rest in Model)
+            {
+                <a class="restaurant-card" href="/Menu/Menu/@rest.Id">
+                    <img src="@rest.ImageUrl" alt="Profile Pic">
+                    <div class="restaurant-info">
+                        <h3>@rest.Name</h3>
+                        <p>@rest.Description</p>
+                        <p>@rest.Address</p>
+                        <span>Open: @rest.WorkTime</span>
+                    </div>
+                </a>
             }
         }
-        
+
     </div>
 

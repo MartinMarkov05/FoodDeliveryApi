@@ -15,21 +15,35 @@ public class BadgeViewComponent : ViewComponent
         _userManager = userManager;
     }
 
-   public async Task<IViewComponentResult> InvokeAsync(string badgeType, int? restaurantId = null)
+    public async Task<IViewComponentResult> InvokeAsync(string badgeType, int? restaurantId = null)
     {
         int count = 0;
         var userId = _userManager.GetUserId(HttpContext.User);
 
         if (badgeType == "Cart")
         {
-            // Броим нещата в количката на текущия потребител
-            count = await _context.OrderItems
-                .Where(oi => oi.Order.UserId == userId && oi.Order.Status == "Pending")
-                .SumAsync(oi => oi.Quantity);
+            if (userId != null)
+            {
+                count = await _context.OrderItems
+                    .Where(oi => oi.Order.UserId == userId && oi.Order.Status == "Pending")
+                    .SumAsync(oi => oi.Quantity);
+            }
+            else
+            {
+
+                var orderId = HttpContext.Session.GetInt32("GuestOrderId");
+                if (orderId.HasValue)
+                {
+                    count = await _context.OrderItems
+                        .Where(oi => oi.OrderId == orderId && oi.Order.Status == "Pending")
+                        .SumAsync(oi => oi.Quantity);
+                }
+            }
         }
+
         else if (badgeType == "Incoming" && restaurantId.HasValue)
         {
-            // Броим новите поръчки за конкретен ресторант
+
             count = await _context.Orders
                 .CountAsync(o => o.RestaurantId == restaurantId && o.Status == "Placed");
         }

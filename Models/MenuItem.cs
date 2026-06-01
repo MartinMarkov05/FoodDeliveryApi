@@ -14,7 +14,6 @@ namespace FoodDeliveryApi.Models
 
         public string Category { get; set; } = null!;
         public string? ImageUrl { get; set; }
-        // Foreign Key
         public int RestaurantId { get; set; } 
         public Restaurant? Restaurant { get; set; }
     }

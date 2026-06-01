@@ -10,9 +10,8 @@ namespace FoodDeliveryApi.Models
         public string ImageUrl { get; set; } = null!;
         public string WorkTime { get; set; } = null!;
 
-        public string OwnerId { get; set; }  = null!;// IdentityUser използва string за ID по подразбиране
+        public string OwnerId { get; set; }  = null!;
         public ApplicationUser Owner { get; set; }  = null!;
-        // Navigation property
         public List<MenuItem> MenuItems { get; set; } = new();
         public List<Order> Orders { get; set; } = new();
     }
