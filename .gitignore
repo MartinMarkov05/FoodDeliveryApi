@@ -1,0 +1,4 @@
+# Local development configuration
+appsettings.Development.json
+
+.fake

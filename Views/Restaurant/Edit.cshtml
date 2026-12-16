@@ -1,35 +1,570 @@
+
 @model FoodDeliveryApi.Models.Restaurant
-<link rel="stylesheet" href="/css/CreateRestaurantPage.css">
-<div class="create-form-wrapper">
-    <h2>Edit Restaurant</h2>
 
-    <form asp-action="Edit" asp-controller="Restaurant" method="post">
-        <div class="form-group">
-            <label asp-for="Name"></label>
-            <input asp-for="Name" class="form-control" />
+@{
+    ViewData["Title"] = "Edit Restaurant";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet"
+      href="~/css/EditRestaurantPage.css"
+      asp-append-version="true" />
+
+<div class="restaurant-settings-page">
+
+    <a asp-controller="Menu"
+       asp-action="Menu"
+       asp-route-id="@Model.Id"
+       class="rs-back-link">
+
+        <i class="fas fa-arrow-left"></i>
+        Back to restaurant
+
+    </a>
+
+    <form asp-controller="Restaurant"
+          asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          id="restaurantForm">
+
+        <input type="hidden" asp-for="Id" />
+
+        <!-- Restaurant Profile -->
+
+        <div class="rs-profile">
+
+            <div class="rs-cover">
+
+                <div class="rs-cover-placeholder"
+                     id="coverPlaceholder">
+
+                    <i class="fas fa-store"></i>
+                    <span>Restaurant cover image</span>
+
+                </div>
+
+                <img id="restaurantCover"
+                     alt="@Model.Name"
+                     hidden />
+
+                <div class="rs-cover-gradient"></div>
+
+                <button type="button"
+                        class="rs-change-cover"
+                        id="changeCoverButton"
+                        aria-expanded="false"
+                        aria-controls="imageEditor">
+
+                    <i class="fas fa-camera"></i>
+                    Change cover
+
+                </button>
+
+            </div>
+
+            <div class="rs-profile-info">
+
+                <div class="rs-profile-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+
+                <div class="rs-profile-text">
+
+                    <h1 id="profileName">@Model.Name</h1>
+
+                    <div class="rs-profile-address">
+
+                        <i class="fas fa-location-dot"></i>
+
+                        <span id="profileAddress">
+                            @Model.Address
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <a asp-controller="Menu"
+                   asp-action="Menu"
+                   asp-route-id="@Model.Id"
+                   class="rs-view-restaurant">
+
+                    View restaurant
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+            <!-- Collapsible Image Editor -->
+
+            <div class="rs-image-editor"
+                 id="imageEditor"
+                 hidden>
+
+                <label asp-for="ImageUrl">
+                    Cover image URL
+                </label>
+
+                <div class="rs-image-input-row">
+
+                    <div class="rs-input">
+
+                        <i class="fas fa-link"></i>
+
+                        <input asp-for="ImageUrl"
+                               id="restaurantImageUrl"
+                               placeholder="https://example.com/image.jpg" />
+
+                    </div>
+
+                    <button type="button"
+                            id="previewCoverButton"
+                            class="rs-preview-button">
+
+                        Preview
+
+                    </button>
+
+                </div>
+
+                <span asp-validation-for="ImageUrl"
+                      class="rs-error"></span>
+
+                <span id="imageError"
+                      class="rs-error"
+                      hidden>
+
+                    The image could not be loaded.
+                    Please check the URL.
+
+                </span>
+
+            </div>
+
         </div>
 
-        <div class="form-group">
-            <label asp-for="Description"></label>
-            <input asp-for="Description" class="form-control" />
+        <!-- Restaurant Settings -->
+
+        <div class="rs-settings-card">
+
+            <div class="rs-settings-header">
+
+                <div class="rs-settings-icon">
+                    <i class="fas fa-sliders"></i>
+                </div>
+
+                <h2>Restaurant settings</h2>
+
+            </div>
+
+            <div asp-validation-summary="ModelOnly"
+                 class="rs-validation-summary"></div>
+
+            <div class="rs-fields">
+
+                <div class="rs-field">
+
+                    <label asp-for="Name">
+                        Restaurant name
+                    </label>
+
+                    <div class="rs-input">
+
+                        <i class="fas fa-store"></i>
+
+                        <input asp-for="Name"
+                               id="restaurantName"
+                               placeholder="Restaurant name"
+                               required />
+
+                    </div>
+
+                    <span asp-validation-for="Name"
+                          class="rs-error"></span>
+
+                </div>
+
+                <div class="rs-field">
+
+                    <label asp-for="Description">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="5"
+                              placeholder="Tell customers about your restaurant..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="rs-error"></span>
+
+                </div>
+
+                <div class="rs-field-row">
+
+                    <div class="rs-field">
+
+                        <label asp-for="Address">
+                            Address
+                        </label>
+
+                        <div class="rs-input">
+
+                            <i class="fas fa-location-dot"></i>
+
+                            <input asp-for="Address"
+                                   id="restaurantAddress"
+                                   placeholder="Restaurant address" />
+
+                        </div>
+
+                        <span asp-validation-for="Address"
+                              class="rs-error"></span>
+
+                    </div>
+
+                    <div class="rs-field">
+
+                        <label asp-for="WorkTime">
+                            Working hours
+                        </label>
+
+                        <div class="rs-input">
+
+                            <i class="far fa-clock"></i>
+
+                            <input asp-for="WorkTime"
+                                   placeholder="10:00 - 22:00" />
+
+                        </div>
+
+                        <span asp-validation-for="WorkTime"
+                              class="rs-error"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+
+            <div class="rs-actions">
+
+                <div class="rs-save-status"
+                     id="saveStatus"
+                     aria-live="polite">
+
+                    <i class="fas fa-circle-check"></i>
+
+                    <span id="saveStatusText">
+                        No unsaved changes
+                    </span>
+
+                </div>
+
+                <div class="rs-action-buttons">
+
+                    <a asp-controller="Menu"
+                       asp-action="Menu"
+                       asp-route-id="@Model.Id"
+                       class="rs-cancel">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="rs-save">
+
+                        <i class="fas fa-check"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="form-group">
-            <label asp-for="Address"></label>
-            <input asp-for="Address" class="form-control" />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="WorkTime"></label>
-            <input asp-for="WorkTime" class="form-control" />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="ImageUrl"></label>
-            <input asp-for="ImageUrl" class="form-control" />
-        </div>
-
-
-        <button type="submit" class="btn-save">Save Restaurant</button>
     </form>
+
+    <!-- Success Popup -->
+
+    @if (TempData["RestaurantUpdated"] is true)
+    {
+        <dialog class="rs-success-modal"
+                id="successModal"
+                aria-labelledby="successTitle">
+
+            <div class="rs-success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <h2 id="successTitle">
+                Restaurant Updated!
+            </h2>
+
+            <p>
+                Your restaurant details have been successfully
+                updated. All changes have been saved.
+            </p>
+
+            <a asp-controller="Menu"
+               asp-action="Menu"
+               asp-route-id="@Model.Id"
+               class="rs-success-done"
+               autofocus>
+
+                Done
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </dialog>
+    }
+
 </div>
+
+@section Scripts {
+
+    <script>
+
+        (() => {
+
+            const form =
+                document.getElementById("restaurantForm");
+
+            const nameInput =
+                document.getElementById("restaurantName");
+
+            const addressInput =
+                document.getElementById("restaurantAddress");
+
+            const imageInput =
+                document.getElementById("restaurantImageUrl");
+
+            const cover =
+                document.getElementById("restaurantCover");
+
+            const placeholder =
+                document.getElementById("coverPlaceholder");
+
+            const imageEditor =
+                document.getElementById("imageEditor");
+
+            const changeCoverButton =
+                document.getElementById("changeCoverButton");
+
+            const imageError =
+                document.getElementById("imageError");
+
+            const saveStatus =
+                document.getElementById("saveStatus");
+
+            const saveStatusText =
+                document.getElementById("saveStatusText");
+
+
+            // Show or hide cover image editor
+
+            function toggleImageEditor(open) {
+
+                imageEditor.hidden = !open;
+
+                changeCoverButton.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+                if (open) {
+                    imageInput.focus();
+                }
+
+            }
+
+            changeCoverButton.addEventListener("click", () => {
+
+                toggleImageEditor(imageEditor.hidden);
+
+            });
+
+
+            // Load cover image
+
+            function updateCover() {
+
+                const url = imageInput.value.trim();
+
+                imageError.hidden = true;
+                cover.hidden = true;
+                placeholder.hidden = false;
+
+                if (!url) {
+
+                    cover.removeAttribute("src");
+                    return;
+
+                }
+
+                cover.src = url;
+
+            }
+
+            cover.addEventListener("load", () => {
+
+                cover.hidden = false;
+                placeholder.hidden = true;
+                imageError.hidden = true;
+
+            });
+
+            cover.addEventListener("error", () => {
+
+                cover.hidden = true;
+                placeholder.hidden = false;
+                imageError.hidden = false;
+
+            });
+
+            document.getElementById("previewCoverButton")
+                .addEventListener("click", updateCover);
+
+            imageInput.addEventListener("change", updateCover);
+
+
+            // Update profile header
+
+            nameInput.addEventListener("input", () => {
+
+                document.getElementById("profileName")
+                    .textContent =
+                        nameInput.value.trim() ||
+                        "Restaurant name";
+
+                validateName();
+
+            });
+
+            addressInput.addEventListener("input", () => {
+
+                document.getElementById("profileAddress")
+                    .textContent =
+                        addressInput.value.trim() ||
+                        "Restaurant address";
+
+            });
+
+
+            // Validate restaurant name
+
+            function validateName() {
+
+                nameInput.setCustomValidity(
+                    nameInput.value.trim() === ""
+                        ? "Please enter a restaurant name."
+                        : ""
+                );
+
+            }
+
+            validateName();
+
+
+            // Track unsaved changes
+
+            function getFormState() {
+
+                return JSON.stringify(
+                    Array.from(new FormData(form).entries())
+                );
+
+            }
+
+            const initialState = getFormState();
+
+            let isDirty = false;
+            let isSubmitting = false;
+
+            function checkChanges() {
+
+                isDirty = getFormState() !== initialState;
+
+                saveStatus.classList.toggle(
+                    "unsaved",
+                    isDirty
+                );
+
+                saveStatusText.textContent = isDirty
+                    ? "Unsaved changes"
+                    : "No unsaved changes";
+
+                saveStatus.querySelector("i").className = isDirty
+                    ? "fas fa-circle-exclamation"
+                    : "fas fa-circle-check";
+
+            }
+
+            form.addEventListener("input", checkChanges);
+            form.addEventListener("change", checkChanges);
+
+
+            // Warn before leaving with unsaved changes
+
+            window.addEventListener("beforeunload", event => {
+
+                if (isDirty && !isSubmitting) {
+
+                    event.preventDefault();
+                    event.returnValue = "";
+
+                }
+
+            });
+
+            form.addEventListener("submit", () => {
+
+                isSubmitting = true;
+
+            });
+
+
+            // Reveal image field if server validation failed
+
+            if (imageInput.classList.contains(
+                "input-validation-error"
+            )) {
+
+                toggleImageEditor(true);
+
+            }
+
+
+            // Initialize cover
+
+            updateCover();
+
+
+            // Success dialog
+
+            const successModal =
+                document.getElementById("successModal");
+
+            if (successModal) {
+
+                successModal.addEventListener(
+                    "cancel",
+                    event => event.preventDefault()
+                );
+
+                successModal.showModal();
+
+            }
+
+        })();
+
+    </script>
+
+}

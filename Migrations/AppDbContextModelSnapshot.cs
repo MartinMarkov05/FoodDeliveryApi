@@ -153,6 +153,12 @@ namespace FoodDeliveryApi.Migrations
                     b.Property<string>("LastName")
                         .HasColumnType("text");
 
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("double precision");
+
                     b.Property<string>("Phone")
                         .HasColumnType("text");
 

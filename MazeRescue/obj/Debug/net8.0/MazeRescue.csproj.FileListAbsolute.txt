@@ -1,0 +1,15 @@
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/bin/Debug/net8.0/MazeRescue
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/bin/Debug/net8.0/MazeRescue.deps.json
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/bin/Debug/net8.0/MazeRescue.runtimeconfig.json
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/bin/Debug/net8.0/MazeRescue.dll
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/bin/Debug/net8.0/MazeRescue.pdb
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.GeneratedMSBuildEditorConfig.editorconfig
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.AssemblyInfoInputs.cache
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.AssemblyInfo.cs
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.csproj.CoreCompileInputs.cache
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.sourcelink.json
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.dll
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/refint/MazeRescue.dll
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.pdb
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/MazeRescue.genruntimeconfig.cache
+/Users/martinmarkov/Projects/FoodDeliveryApi/MazeRescue/obj/Debug/net8.0/ref/MazeRescue.dll

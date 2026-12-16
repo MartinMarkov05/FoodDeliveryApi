@@ -1,82 +1,550 @@
+
 @model FoodDeliveryApi.Models.MenuItem
-<link rel="stylesheet" href="/css/CreateRestaurantPage.css">
-<div class="create-form-wrapper">
-    <h2>Add New Dish</h2>
 
+@{
+    ViewData["Title"] = "Add New Dish";
+    Layout = "_Layout";
+}
 
+<link rel="stylesheet"
+      href="~/css/AddDishPage.css"
+      asp-append-version="true" />
 
-    <form asp-action="Add" method="post" id="dishForm">
-        <input type="hidden" asp-for="RestaurantId" />
+<div class="add-dish-page">
 
-        <div class="form-group">
-            <label asp-for="Name"></label>
-            <input asp-for="Name" class="form-control" id="dishName" required />
-            <span asp-validation-for="Name" class="text-danger"></span>
+    <a asp-controller="Menu"
+       asp-action="Menu"
+       asp-route-id="@Model.RestaurantId"
+       class="dish-back-link">
+
+        <i class="fas fa-arrow-left"></i>
+        Back to menu
+
+    </a>
+
+    <div class="dish-form-container">
+
+        <div class="dish-form-header">
+
+            <div class="dish-header-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <h1>Add New Dish</h1>
+
         </div>
 
-        <div class="form-group">
-            <label asp-for="Category">Category</label>
-            <select asp-for="Category" class="form-control">
-                <option value="Main Course">Main Course</option>
-                <option value="Starters">Starters</option>
-                <option value="Drinks">Drinks</option>
-                <option value="Dessert">Dessert</option>
-            </select>
+        <form asp-controller="Menu"
+      asp-action="Add"
+      method="post"
+      enctype="multipart/form-data"
+      id="dishForm">
+
+            <input type="hidden" asp-for="RestaurantId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="dish-validation-summary"></div>
+
+            <div class="dish-form-layout">
+
+                <!-- Form Fields -->
+
+                <div class="dish-form-fields">
+
+                    <div class="dish-field">
+
+                        <label asp-for="Name">Dish name</label>
+
+                        <div class="dish-input-wrapper">
+
+                            <i class="fas fa-utensils"></i>
+
+                            <input asp-for="Name"
+                                   id="dishName"
+                                   placeholder="e.g. Classic Burger"
+                                   required />
+
+                        </div>
+
+                        <span asp-validation-for="Name"
+                              class="dish-field-error"
+                              id="nameError"></span>
+
+                    </div>
+
+                    <div class="dish-field-row">
+
+                        <div class="dish-field">
+
+                            <label asp-for="Category">
+                                Category
+                            </label>
+
+                            <div class="dish-input-wrapper">
+
+                                <i class="fas fa-layer-group"></i>
+
+                                <select asp-for="Category"
+                                        id="dishCategory">
+
+                                    <option value="Main Course">
+                                        Main Course
+                                    </option>
+
+                                    <option value="Starters">
+                                        Starters
+                                    </option>
+
+                                    <option value="Drinks">
+                                        Drinks
+                                    </option>
+
+                                    <option value="Dessert">
+                                        Dessert
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <span asp-validation-for="Category"
+                                  class="dish-field-error"></span>
+
+                        </div>
+
+                        <div class="dish-field">
+
+                            <label asp-for="Price">Price</label>
+
+                            <div class="dish-input-wrapper">
+
+                                <input asp-for="Price"
+                                       id="dishPrice"
+                                       type="number"
+                                       step="0.01"
+                                       min="0.01"
+                                       placeholder="0.00"
+                                       required />
+
+                                <span class="dish-currency">
+                                    лв.
+                                </span>
+
+                            </div>
+
+                            <span asp-validation-for="Price"
+                                  class="dish-field-error"
+                                  id="priceError"></span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dish-field">
+
+                        <label asp-for="Description">
+                            Description
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  id="dishDescription"
+                                  rows="5"
+                                  placeholder="Describe the ingredients and flavours of your dish..."></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="dish-field-error"></span>
+
+                    </div>
+
+<div class="dish-field">
+
+    <label for="dishImageFile">
+        Dish image
+    </label>
+
+    <label for="dishImageFile"
+           class="dish-upload-area">
+
+        <div class="dish-upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
         </div>
 
+        <strong>Click to upload an image</strong>
 
-        <div class="form-group">
-            <label asp-for="Description"></label>
-            <input asp-for="Description" class="form-control" />
-        </div>
+        <span class="dish-upload-description">
+            Choose a photo from your device
+        </span>
 
-        <div class="form-group">
-            <label asp-for="Price"></label>
-            <input asp-for="Price" class="form-control" id="dishPrice" type="number" step="0.01" required />
-            <span asp-validation-for="Price" class="text-danger"></span>
-        </div>
+        <span class="dish-browse-button">
+            <i class="fas fa-folder-open"></i>
+            Browse files
+        </span>
 
+        <small>JPG, PNG or WEBP · Maximum 5 MB</small>
 
-        <div class="form-group">
-            <label asp-for="ImageUrl"></label>
-            <input asp-for="ImageUrl" class="form-control" />
-        </div>
-        <button type="submit" class="btn-save">Save Changes</button>
-    </form>
+        <input type="file"
+               name="imageFile"
+               id="dishImageFile"
+               accept=".jpg,.jpeg,.png,.webp"
+               class="dish-file-input"
+               required />
+
+    </label>
+
+    <div id="selectedFileName"
+         class="dish-selected-file"
+         hidden>
+    </div>
+
+    <span id="imageFileError"
+          class="dish-field-error"></span>
+
+    <span asp-validation-for="ImageUrl"
+          class="dish-field-error"></span>
+
+</div>
+
+                </div>
+
+                <!-- Live Preview -->
+
+                <div class="dish-preview-panel">
+
+                    <div class="dish-preview-label">
+
+                        <i class="far fa-eye"></i>
+                        Live preview
+
+                    </div>
+
+                    <div class="dish-preview-card">
+
+                        <div class="dish-preview-image">
+
+                            <div id="imagePlaceholder"
+                                 class="dish-image-placeholder">
+
+                                <i class="far fa-image"></i>
+                                <span>Dish image</span>
+
+                            </div>
+
+                            <img id="previewImage"
+                                 alt="Dish preview"
+                                 hidden />
+
+                            <span id="previewCategory"
+                                  class="dish-preview-category">
+
+                                Main Course
+
+                            </span>
+
+                        </div>
+
+                        <div class="dish-preview-content">
+
+                            <h3 id="previewName">
+                                Your dish name
+                            </h3>
+
+                            <p id="previewDescription">
+                                Your dish description will appear here.
+                            </p>
+
+                            <div class="dish-preview-footer">
+
+                                <span id="previewPrice">
+                                    0.00 лв.
+                                </span>
+
+                                <div class="dish-preview-cart"
+                                     aria-hidden="true">
+
+                                    <i class="fas fa-plus"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+
+            <div class="dish-form-actions">
+
+                <a asp-controller="Menu"
+                   asp-action="Menu"
+                   asp-route-id="@Model.RestaurantId"
+                   class="dish-btn-cancel">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="dish-btn-save">
+
+                    <i class="fas fa-check"></i>
+                    Add Dish
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
 
 @section Scripts {
+
     <script>
-        document.getElementById("dishForm").addEventListener("submit", function (event) {
-            let isValid = true;
+
+        (() => {
+
+            const form = document.getElementById("dishForm");
 
             const nameInput = document.getElementById("dishName");
-            const nameError = document.getElementById("nameError");
-            if (nameInput.value.trim() === "") {
-                nameInput.style.border = "2px solid #e74c3c";
-                nameError.textContent = "Моля, въведете име на ястието!";
-                nameError.style.color = "#e74c3c";
-                isValid = false;
-            } else {
-                nameInput.style.border = "1px solid #ccc";
-                nameError.textContent = "";
-            }
-
+            const categoryInput = document.getElementById("dishCategory");
             const priceInput = document.getElementById("dishPrice");
+            const descriptionInput = document.getElementById("dishDescription");
+            const imageInput = document.getElementById("dishImageFile");
+
+const selectedFileName =
+    document.getElementById("selectedFileName");
+
+const imageFileError =
+    document.getElementById("imageFileError");
+
+let previewObjectUrl = null;
+
+            const previewName = document.getElementById("previewName");
+            const previewCategory = document.getElementById("previewCategory");
+            const previewPrice = document.getElementById("previewPrice");
+            const previewDescription = document.getElementById("previewDescription");
+
+            const previewImage = document.getElementById("previewImage");
+            const imagePlaceholder = document.getElementById("imagePlaceholder");
+
+            const nameError = document.getElementById("nameError");
             const priceError = document.getElementById("priceError");
-            if (priceInput.value === "" || parseFloat(priceInput.value) <= 0) {
-                priceInput.style.border = "2px solid #e74c3c";
-                priceError.textContent = "Цената трябва да е по-голяма от 0!";
-                priceError.style.color = "#e74c3c";
-                isValid = false;
-            } else {
-                priceInput.style.border = "1px solid #ccc";
-                priceError.textContent = "";
+
+
+            // Update live preview
+
+            function updatePreview() {
+
+                previewName.textContent =
+                    nameInput.value.trim() || "Your dish name";
+
+                previewCategory.textContent =
+                    categoryInput.value;
+
+                previewDescription.textContent =
+                    descriptionInput.value.trim() ||
+                    "Your dish description will appear here.";
+
+                const price = parseFloat(priceInput.value);
+
+                previewPrice.textContent =
+                    Number.isFinite(price) && price > 0
+                        ? price.toFixed(2) + " лв."
+                        : "0.00 лв.";
+
             }
 
-            if (!isValid) {
-                event.preventDefault();
-            }
-        });
+
+            // Image preview
+function updateImage() {
+
+    const file = imageInput.files[0];
+
+    imageFileError.textContent = "";
+    imageInput.setCustomValidity("");
+
+    previewImage.hidden = true;
+    imagePlaceholder.hidden = false;
+    selectedFileName.hidden = true;
+
+    previewImage.removeAttribute("src");
+
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+    }
+
+    if (!file) {
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+        imageFileError.textContent =
+            "Please select a JPG, PNG or WEBP image.";
+
+        imageInput.value = "";
+        return;
+    }
+
+    const maxSize = 5 * 1024 * 1024;
+
+    if (file.size > maxSize) {
+
+        imageFileError.textContent =
+            "The image must not exceed 5 MB.";
+
+        imageInput.value = "";
+        return;
+    }
+
+    previewObjectUrl = URL.createObjectURL(file);
+
+    previewImage.src = previewObjectUrl;
+
+    selectedFileName.textContent = file.name;
+    selectedFileName.hidden = false;
+}
+
+            previewImage.addEventListener("load", function () {
+
+                previewImage.hidden = false;
+                imagePlaceholder.hidden = true;
+
+            });
+
+            previewImage.addEventListener("error", function () {
+
+                previewImage.hidden = true;
+                imagePlaceholder.hidden = false;
+
+            });
+
+
+            // Listen for changes
+
+            [
+                nameInput,
+                categoryInput,
+                priceInput,
+                descriptionInput
+            ].forEach(input => {
+
+                input.addEventListener("input", updatePreview);
+
+            });
+
+            imageInput.addEventListener("change", updateImage);
+
+
+            // Form validation
+
+            form.addEventListener("submit", function (event) {
+
+                let isValid = true;
+
+                nameError.textContent = "";
+                priceError.textContent = "";
+
+                nameInput.closest(".dish-input-wrapper")
+                    .classList.remove("invalid");
+
+                priceInput.closest(".dish-input-wrapper")
+                    .classList.remove("invalid");
+
+
+                if (nameInput.value.trim() === "") {
+
+                    nameError.textContent =
+                        "Please enter a dish name.";
+
+                    nameInput.closest(".dish-input-wrapper")
+                        .classList.add("invalid");
+
+                    isValid = false;
+
+                }
+
+
+                const price = parseFloat(priceInput.value);
+
+                if (!Number.isFinite(price) || price <= 0) {
+
+                    priceError.textContent =
+                        "Price must be greater than zero.";
+
+                    priceInput.closest(".dish-input-wrapper")
+                        .classList.add("invalid");
+
+                    isValid = false;
+
+                }
+
+
+                if (!isValid) {
+
+                    event.preventDefault();
+
+                    if (nameInput.value.trim() === "") {
+                        nameInput.focus();
+                    } else {
+                        priceInput.focus();
+                    }
+
+                }
+
+            });
+
+
+            // Remove validation errors while typing
+
+            nameInput.addEventListener("input", function () {
+
+                if (this.value.trim() !== "") {
+
+                    nameError.textContent = "";
+
+                    this.closest(".dish-input-wrapper")
+                        .classList.remove("invalid");
+
+                }
+
+            });
+
+            priceInput.addEventListener("input", function () {
+
+                if (parseFloat(this.value) > 0) {
+
+                    priceError.textContent = "";
+
+                    this.closest(".dish-input-wrapper")
+                        .classList.remove("invalid");
+
+                }
+
+            });
+
+
+            // Initialize preview
+
+            updatePreview();
+            updateImage();
+
+        })();
+
     </script>
+
 }

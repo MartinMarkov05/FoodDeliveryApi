@@ -1,100 +1,447 @@
 @{
+    ViewData["Title"] = "Create Account";
     Layout = "_Layout";
 }
-<link rel="stylesheet" href="/css/RegisterPage.css">
-<div class="create-form-wrapper">
-    <h2>Register</h2>
 
-    <form method="post" asp-controller="Account" asp-action="Register" class="register-form">
+<link rel="stylesheet"
+      href="~/css/RegisterPage.css"
+      asp-append-version="true" />
 
-        <div class="form-group">
-            <label>First name</label>
-            <input name="firstName" class="form-control" placeholder="Choose a username" required />
+<div class="fd-register-page">
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="rg-back">
+
+        <i class="fas fa-arrow-left"></i>
+        Back to home
+
+    </a>
+
+    <div class="rg-container">
+
+        <div class="rg-header">
+
+            <div class="rg-header-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+
+            <h1>Create your account</h1>
+
+            <p>Join the FoodDelivery community.</p>
+
         </div>
 
-        <div class="form-group">
-            <label>Last name</label>
-            <input name="lastName" class="form-control" placeholder="Choose a username" required />
+        <form method="post"
+              asp-controller="Account"
+              asp-action="Register"
+              id="registerForm">
+
+            <div asp-validation-summary="All"
+                 class="rg-validation"></div>
+
+            <div class="rg-field">
+
+                <label>Choose your account type</label>
+
+                <div class="rg-role-options">
+
+                    <label class="rg-role-card">
+
+                        <input type="radio"
+                               name="role"
+                               value="Client"
+                               checked />
+
+                        <div class="rg-role-top">
+
+                            <i class="fas fa-utensils"></i>
+
+                            <span class="rg-role-check"></span>
+
+                        </div>
+
+                        <strong>Food lover</strong>
+
+                        <small>Discover and order food</small>
+
+                    </label>
+
+                    <label class="rg-role-card">
+
+                        <input type="radio"
+                               name="role"
+                               value="Owner" />
+
+                        <div class="rg-role-top">
+
+                            <i class="fas fa-store"></i>
+
+                            <span class="rg-role-check"></span>
+
+                        </div>
+
+                        <strong>Restaurant owner</strong>
+
+                        <small>Manage your restaurant</small>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="rg-field-row">
+
+                <div class="rg-field">
+
+                    <label for="firstName">First name</label>
+
+                    <div class="rg-input">
+
+                        <i class="far fa-user"></i>
+
+                        <input name="firstName"
+                               id="firstName"
+                               autocomplete="given-name"
+                               placeholder="First name"
+                               required />
+
+                    </div>
+
+                </div>
+
+                <div class="rg-field">
+
+                    <label for="lastName">Last name</label>
+
+                    <div class="rg-input">
+
+                        <i class="far fa-user"></i>
+
+                        <input name="lastName"
+                               id="lastName"
+                               autocomplete="family-name"
+                               placeholder="Last name"
+                               required />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="rg-field">
+
+                <label for="registerEmail">Email address</label>
+
+                <div class="rg-input">
+
+                    <i class="far fa-envelope"></i>
+
+                    <input name="email"
+                           id="registerEmail"
+                           type="email"
+                           autocomplete="email"
+                           placeholder="email@example.com"
+                           required />
+
+                </div>
+
+            </div>
+
+            <div class="rg-field">
+
+                <label for="passwordInput">Password</label>
+
+                <div class="rg-input">
+
+                    <i class="fas fa-lock"></i>
+
+                    <input name="password"
+                           type="password"
+                           id="passwordInput"
+                           autocomplete="new-password"
+                           placeholder="Create a password"
+                           required />
+
+                    <button type="button"
+                            id="togglePassword"
+                            class="rg-password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                        <i class="far fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="rg-password-panel">
+
+                    <div class="rg-strength-bars">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="rg-strength-label">
+
+                        Password strength
+
+                        <strong id="strengthText">
+                            Not entered
+                        </strong>
+
+                    </div>
+
+                    <ul id="passwordRequirements"
+                        class="rg-requirements">
+
+                        <li id="length">
+                            <i class="far fa-circle"></i>
+                            At least 6 characters
+                        </li>
+
+                        <li id="uppercase">
+                            <i class="far fa-circle"></i>
+                            One uppercase letter
+                        </li>
+
+                        <li id="lowercase">
+                            <i class="far fa-circle"></i>
+                            One lowercase letter
+                        </li>
+
+                        <li id="number">
+                            <i class="far fa-circle"></i>
+                            One number
+                        </li>
+
+                        <li id="special">
+                            <i class="far fa-circle"></i>
+                            One special character
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="rg-field">
+
+                <label for="phoneNumber">Phone number</label>
+
+                <div class="rg-input">
+
+                    <i class="fas fa-phone"></i>
+
+                    <input name="phoneNumber"
+                           id="phoneNumber"
+                           type="tel"
+                           autocomplete="tel"
+                           placeholder="+359..." />
+
+                </div>
+
+            </div>
+
+            <div class="rg-field">
+
+                <label for="registerAddress">Address</label>
+
+                <div class="rg-input">
+
+                    <i class="fas fa-location-dot"></i>
+
+                    <input name="address"
+                           id="registerAddress"
+                           autocomplete="street-address"
+                           placeholder="Your full address" />
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    id="registerButton"
+                    class="rg-submit">
+
+                Create Account
+
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <div class="rg-login-link">
+
+            Already have an account?
+
+            <a asp-controller="Account"
+               asp-action="Login">
+
+                Sign in
+
+            </a>
+
         </div>
 
-        <div class="form-group">
-            <label>Email</label>
-            <input name="email" type="email" class="form-control" placeholder="email@example.com" required />
-        </div>
+    </div>
 
-        <div class="form-group">
-            <label>Password</label>
-            <input name="password" type="password" id="passwordInput" class="form-control" placeholder="••••••••"
-                   required />
-
-            <ul id="passwordRequirements" class="requirements-list">
-                <li id="length" class="invalid">At least 6 characters</li>
-                <li id="uppercase" class="invalid">One uppercase letter</li>
-                <li id="lowercase" class="invalid">One lowercase letter</li>
-                <li id="number" class="invalid">One number</li>
-                <li id="special" class="invalid">One special character (!#$)</li>
-            </ul>
-        </div>
-
-        <div class="form-group">
-            <label>Phone Number</label>
-            <input name="phoneNumber" type="tel" class="form-control" placeholder="+359..." />
-        </div>
-
-        <div class="form-group">
-            <label>Address</label>
-            <input name="address" class="form-control" placeholder="Your full address" />
-        </div>
-
-        <div class="form-group">
-            <label>Register as</label>
-            <select name="role" class="form-control">
-                <option value="Client">Client (Order Food)</option>
-                <option value="Owner">Owner (Manage Restaurants)</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn-save">Create Account</button>
-    </form>
 </div>
 
-<script>
-    const passwordInput = document.getElementById('passwordInput');
-    const requirementsList = document.getElementById('passwordRequirements');
+@section Scripts {
 
-    const requirements = {
-        length: document.getElementById('length'),
-        uppercase: document.getElementById('uppercase'),
-        lowercase: document.getElementById('lowercase'),
-        number: document.getElementById('number'),
-        special: document.getElementById('special')
-    };
+    <script>
 
-    passwordInput.addEventListener('focus', () => {
-        requirementsList.style.display = 'block';
-    });
+        (() => {
 
-    passwordInput.addEventListener('blur', () => {
-        requirementsList.style.display = 'none';
-    });
+            const form =
+                document.getElementById("registerForm");
 
-    passwordInput.addEventListener('input', () => {
-        const value = passwordInput.value;
+            const password =
+                document.getElementById("passwordInput");
 
-        updateStatus(requirements.length, value.length >= 6);
-        updateStatus(requirements.uppercase, /[A-Z]/.test(value));
-        updateStatus(requirements.lowercase, /[a-z]/.test(value));
-        updateStatus(requirements.number, /[0-9]/.test(value));
-        updateStatus(requirements.special, /[^A-Za-z0-9]/.test(value));
-    });
+            const toggle =
+                document.getElementById("togglePassword");
 
-    function updateStatus(element, isValid) {
-        if (isValid) {
-            element.classList.remove('invalid');
-            element.classList.add('valid');
-        } else {
-            element.classList.remove('valid');
-            element.classList.add('invalid');
-        }
-    }
-</script>
+            const strengthText =
+                document.getElementById("strengthText");
+
+            const bars =
+                document.querySelectorAll(".rg-strength-bars span");
+
+            const registerButton =
+                document.getElementById("registerButton");
+
+            function validatePassword() {
+
+                const value = password.value;
+
+                const requirements = {
+                    length: value.length >= 6,
+                    uppercase: /[A-Z]/.test(value),
+                    lowercase: /[a-z]/.test(value),
+                    number: /[0-9]/.test(value),
+                    special: /[^A-Za-z0-9]/.test(value)
+                };
+
+                let score = 0;
+
+                Object.entries(requirements).forEach(
+                    ([id, valid]) => {
+
+                        const element =
+                            document.getElementById(id);
+
+                        element.classList.toggle("valid", valid);
+
+                        element.querySelector("i").className =
+                            valid
+                                ? "fas fa-check-circle"
+                                : "far fa-circle";
+
+                        if (valid) score++;
+                    }
+                );
+
+                const color =
+                    score <= 2 ? "#ef4444" :
+                    score <= 4 ? "#f59e0b" :
+                    "#16a34a";
+
+                bars.forEach((bar, index) => {
+
+                    bar.style.background =
+                        index < score ? color : "#e5e7eb";
+
+                });
+
+                strengthText.textContent =
+                    !value ? "Not entered" :
+                    score <= 2 ? "Weak" :
+                    score <= 4 ? "Incomplete" :
+                    "Requirements met";
+
+                strengthText.style.color =
+                    value ? color : "#64748b";
+
+                password.setCustomValidity(
+                    value && score !== 5
+                        ? "Please meet all password requirements."
+                        : ""
+                );
+
+                return score === 5;
+            }
+
+            password.addEventListener(
+                "input",
+                validatePassword
+            );
+
+            toggle.addEventListener("click", () => {
+
+                const show = password.type === "password";
+
+                password.type = show ? "text" : "password";
+
+                toggle.querySelector("i").className =
+                    show ? "far fa-eye-slash" : "far fa-eye";
+
+                toggle.setAttribute(
+                    "aria-label",
+                    show ? "Hide password" : "Show password"
+                );
+
+                toggle.setAttribute(
+                    "aria-pressed",
+                    String(show)
+                );
+
+            });
+
+            form.addEventListener("submit", event => {
+
+                if (!validatePassword()) {
+
+                    event.preventDefault();
+                    password.reportValidity();
+                    return;
+
+                }
+
+                registerButton.disabled = true;
+
+                registerButton.innerHTML =
+                    '<i class="fas fa-spinner fa-spin"></i>' +
+                    ' Creating account...';
+
+            });
+
+            window.addEventListener("pageshow", () => {
+
+                registerButton.disabled = false;
+
+                registerButton.innerHTML =
+                    'Create Account ' +
+                    '<i class="fas fa-arrow-right"></i>';
+
+                validatePassword();
+
+            });
+
+            validatePassword();
+
+        })();
+
+    </script>
+
+}

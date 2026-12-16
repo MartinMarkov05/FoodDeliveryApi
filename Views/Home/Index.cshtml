@@ -1,27 +1,292 @@
+
 @using FoodDeliveryApi.Models
 @model List<FoodDeliveryApi.Models.Restaurant>
+
 @{
     Layout = "_Layout";
+    ViewData["Title"] = "Home";
 }
-<link rel="stylesheet" href="/css/HomePage.css">
 
-<div class="main">
-    <h2>Choose restaurant</h2>
-    <div class="restaurants">
-        @{
-            foreach (Restaurant rest in Model)
+<div class="home-page">
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <i class="fas fa-bolt"></i>
+                GOOD FOOD. GREAT MOOD.
+            </div>
+
+            <h1>
+                Your favourite food,
+                <span>delivered.</span>
+            </h1>
+
+            <p>
+                Discover amazing local restaurants, explore delicious
+                menus and enjoy your favourite meals from the comfort
+                of your home.
+            </p>
+
+            <div class="restaurant-search">
+
+                <i class="fas fa-search"></i>
+
+                <input type="search"
+                       id="restaurantSearch"
+                       placeholder="Search restaurants, food or location..."
+                       aria-label="Search restaurants">
+
+                <button type="button" id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="hero-features">
+
+                <span>
+                    <i class="fas fa-check-circle"></i>
+                    Local restaurants
+                </span>
+
+                <span>
+                    <i class="fas fa-check-circle"></i>
+                    Easy ordering
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-image-container">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+                     alt="Delicious freshly prepared burger">
+
+            </div>
+
+            <div class="hero-floating-card">
+
+                <div class="floating-icon">
+                    <i class="fas fa-bag-shopping"></i>
+                </div>
+
+                <div>
+                    <strong>Delicious food</strong>
+                    <small>Just a few clicks away</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Restaurants Section -->
+    <section class="restaurant-section" id="restaurantSection">
+
+        <div class="section-header">
+
+            <div>
+                <span class="section-label">EXPLORE OUR RESTAURANTS</span>
+
+                <h2>Discover restaurants</h2>
+
+                <p>Find your next favourite meal.</p>
+            </div>
+
+            <div class="restaurant-count">
+
+                <i class="fas fa-store"></i>
+
+                <span id="restaurantCount">
+                    @Model.Count restaurants
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="restaurants">
+
+            @foreach (Restaurant rest in Model)
             {
-                <a class="restaurant-card" href="/Menu/Menu/@rest.Id">
-                    <img src="@rest.ImageUrl" alt="Profile Pic">
-                    <div class="restaurant-info">
-                        <h3>@rest.Name</h3>
-                        <p>@rest.Description</p>
-                        <p>@rest.Address</p>
-                        <span>Open: @rest.WorkTime</span>
+                <a class="restaurant-card"
+                   asp-controller="Menu"
+                   asp-action="Menu"
+                   asp-route-id="@rest.Id"
+                   data-search="@($"{rest.Name} {rest.Description} {rest.Address}")">
+
+                    <div class="restaurant-image">
+
+                        <img src="@rest.ImageUrl"
+                             alt="@rest.Name"
+                             loading="lazy">
+
+                        <div class="restaurant-image-label">
+                            <i class="fas fa-utensils"></i>
+                            Restaurant
+                        </div>
+
                     </div>
+
+                    <div class="restaurant-info">
+
+                        <h3>@rest.Name</h3>
+
+                        <p class="restaurant-description">
+                            @rest.Description
+                        </p>
+
+                        <div class="restaurant-detail">
+                            <i class="fas fa-location-dot"></i>
+                            <span>@rest.Address</span>
+                        </div>
+
+                        <div class="restaurant-detail">
+                            <i class="far fa-clock"></i>
+                            <span>@rest.WorkTime</span>
+                        </div>
+
+                        <div class="restaurant-card-footer">
+
+                            <span>Explore menu</span>
+
+                            <div class="restaurant-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </a>
             }
+
+        </div>
+
+        <!-- Empty Search Result -->
+        <div class="empty-restaurants"
+             id="emptyRestaurants"
+             hidden="@(Model.Count > 0)">
+
+            <i class="fas fa-utensils"></i>
+
+            <h3>No restaurants found</h3>
+
+            <p>Try searching for a different name or location.</p>
+
+            <button type="button" id="clearSearch">
+                Show all restaurants
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Bottom Section -->
+    <section class="home-bottom-banner">
+
+        <div class="bottom-banner-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <div>
+            <h2>Great food starts here.</h2>
+
+            <p>
+                Support local restaurants and discover
+                something delicious today.
+            </p>
+        </div>
+
+        <a href="#restaurantSection">
+            Explore restaurants
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <footer class="home-footer">
+        <strong>FoodDelivery</strong>
+        <span>&copy; @DateTime.Now.Year FoodDelivery. All rights reserved.</span>
+    </footer>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        const searchInput = document.getElementById("restaurantSearch");
+        const searchButton = document.getElementById("searchButton");
+        const restaurantCards = document.querySelectorAll(".restaurant-card");
+        const restaurantCount = document.getElementById("restaurantCount");
+        const emptyRestaurants = document.getElementById("emptyRestaurants");
+        const clearSearch = document.getElementById("clearSearch");
+
+        function filterRestaurants() {
+
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            restaurantCards.forEach(function (card) {
+
+                const restaurantData = card.dataset.search.toLowerCase();
+
+                const matches = restaurantData.includes(searchTerm);
+
+                card.hidden = !matches;
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            restaurantCount.textContent =
+                visibleCount + (visibleCount === 1
+                    ? " restaurant"
+                    : " restaurants");
+
+            emptyRestaurants.hidden = visibleCount !== 0;
+
         }
 
-    </div>
+        searchInput.addEventListener("input", filterRestaurants);
 
+        searchButton.addEventListener("click", function () {
+
+            filterRestaurants();
+
+            document.getElementById("restaurantSection")
+                .scrollIntoView({ behavior: "smooth" });
+
+        });
+
+        searchInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                searchButton.click();
+            }
+
+        });
+
+        clearSearch.addEventListener("click", function () {
+
+            searchInput.value = "";
+            filterRestaurants();
+
+        });
+
+        filterRestaurants();
+
+    </script>
+
+}

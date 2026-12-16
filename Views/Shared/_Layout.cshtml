@@ -1,47 +1,232 @@
+
 <!DOCTYPE html>
 
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>@ViewData["Title"]</title>
-    <link rel="stylesheet" href="/css/HomePage.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"] - FoodDelivery</title>
+
+    <link rel="stylesheet"
+          href="~/css/HomePage.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
+
+    <!-- Navigation Bar -->
     <nav class="navbar">
-        <div class="nav-left"><i class="fas fa-bars"></i></div>
-        <div class="nav-center">FoodDelivery</div>
+
+        <div class="nav-left">
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="sideMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="nav-brand">
+
+            <div class="brand-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <span>Food<span class="brand-accent">Delivery</span></span>
+
+        </a>
 
         <div class="nav-right">
 
-            @if (User.Identity.IsAuthenticated)
+            @if (User.Identity?.IsAuthenticated == true)
             {
-                <a asp-controller="Account" asp-action="Profile"
-                   style="color: white !important; text-decoration: none !important;">
-                    <i class="fas fa-user white-icon"></i>
+                <a asp-controller="Account"
+                   asp-action="Profile"
+                   class="nav-icon"
+                   title="My Profile">
+
+                    <i class="far fa-user"></i>
+
                 </a>
             }
             else
             {
-                <a href="/Account/Login">Login</a>
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="nav-login">
+
+                    <i class="far fa-user"></i>
+                    <span>Login</span>
+
+                </a>
             }
 
-            <a asp-controller="Order" asp-action="Cart" class="cart-wrapper">
-                <i class="fas fa-shopping-cart"></i>
+            <a asp-controller="Order"
+               asp-action="Cart"
+               class="cart-wrapper nav-icon"
+               title="Shopping Cart">
+
+                <i class="fas fa-shopping-bag"></i>
+
                 @await Component.InvokeAsync("Badge", new { badgeType = "Cart" })
+
             </a>
 
         </div>
 
-
     </nav>
 
-    <div class="main">
+    <!-- Sidebar Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Sliding Navigation Menu -->
+    <aside class="side-menu"
+           id="sideMenu"
+           aria-label="Main navigation"
+           inert>
+
+        <div class="side-menu-header">
+
+            <div class="side-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+
+                <span>Food<span class="brand-accent">Delivery</span></span>
+            </div>
+
+            <button type="button"
+                    class="close-menu"
+                    id="closeMenu"
+                    aria-label="Close navigation">
+
+                <i class="fas fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="side-menu-content">
+
+            <span class="menu-label">EXPLORE</span>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="side-menu-link">
+
+                <i class="fas fa-house"></i>
+                <span>Home</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Favourites"
+               class="side-menu-link">
+
+                <i class="far fa-heart"></i>
+                <span>Favourites</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="side-menu-link">
+
+                <i class="far fa-envelope"></i>
+                <span>Contact</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="About"
+               class="side-menu-link">
+
+                <i class="fas fa-circle-info"></i>
+                <span>About</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+
+            </a>
+
+        </div>
+
+        <div class="side-menu-footer">
+
+            <i class="fas fa-utensils"></i>
+
+            <p>Good food. Great mood.</p>
+
+            <span>FoodDelivery &copy; @DateTime.Now.Year</span>
+
+        </div>
+
+    </aside>
+
+    <!-- Page Content -->
+    <main class="main">
         @RenderBody()
-    </div>
+    </main>
+
+    <!-- Navigation Script -->
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const closeMenu = document.getElementById("closeMenu");
+        const sideMenu = document.getElementById("sideMenu");
+        const menuOverlay = document.getElementById("menuOverlay");
+
+        function openSidebar() {
+            sideMenu.inert = false;
+            sideMenu.classList.add("active");
+            menuOverlay.classList.add("active");
+            document.body.classList.add("menu-open");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+            closeMenu.focus();
+        }
+
+        function closeSidebar() {
+            sideMenu.classList.remove("active");
+            menuOverlay.classList.remove("active");
+            document.body.classList.remove("menu-open");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.focus();
+            sideMenu.inert = true;
+        }
+
+        menuToggle.addEventListener("click", openSidebar);
+        closeMenu.addEventListener("click", closeSidebar);
+        menuOverlay.addEventListener("click", closeSidebar);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" &&
+                sideMenu.classList.contains("active")) {
+                closeSidebar();
+            }
+        });
+
+    </script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 
 </html>

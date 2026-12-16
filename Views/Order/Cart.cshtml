@@ -1,103 +1,511 @@
 @model FoodDeliveryApi.Models.Order
-<link rel="stylesheet" href="/css/CartPage.css">
-@* 1. ПРОВЕРКА НАЙ-ОТГОРЕ (Early Return) *@
+
+@{
+    ViewData["Title"] = "Your Cart";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet"
+      href="~/css/CartPage.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="" />
+
 @if (Model == null || !Model.OrderItems.Any())
 {
-    <div class="cart-container">
-        <div class="empty-cart-container">
-            <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
-            <h2>Your cart is empty</h2>
-            <p>Looks like you haven't added anything yet.</p>
-            <a asp-controller="Home" asp-action="Index" class="btn-go-shopping">Start Shopping</a>
+    <div class="fd-cart-page">
+
+        <div class="ct-empty">
+
+            <div class="ct-empty-icon">
+                <i class="fas fa-shopping-basket"></i>
+            </div>
+
+            <h1>Your cart is empty</h1>
+
+            <p>
+                Something delicious is waiting for you.
+                Explore our restaurants and find your next meal.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="ct-primary-button">
+
+                Explore restaurants
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
         </div>
+
     </div>
 
-    // Спираме изпълнението на останалия код в този файл
     return;
 }
-<div class="cart-container">
-    <div class="cart-header">
-        <h2><i class="fas fa-shopping-basket"></i> Your Cart</h2>
-        <span>Order #@Model.Id</span>
+
+<div class="fd-cart-page">
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="ct-back">
+
+        <i class="fas fa-arrow-left"></i>
+        Continue shopping
+
+    </a>
+
+    <div class="ct-header">
+
+        <div class="ct-header-icon">
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+
+        <div>
+            <h1>Your cart</h1>
+            <p>Review your order before checkout.</p>
+        </div>
+
+        <span class="ct-order-number">
+            Order #@Model.Id
+        </span>
+
     </div>
-    <table class="cart-table">
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.OrderItems)
-            {
-                <tr class="cart-item" id="row-@item.Id">
-                    <td>
-                        <div class="cart-product-info">
-                            <img src="@item.MenuItem.ImageUrl" class="cart-item-img" />
-                            <p class="cart-item-name">@item.MenuItem.Name</p>
+
+    <div class="ct-layout">
+
+        <!-- Cart products -->
+
+        <section class="ct-products ct-card">
+
+            <div class="ct-section-header">
+
+                <h2>Your items</h2>
+
+                <span class="ct-count">
+                    @Model.OrderItems.Sum(i => i.Quantity) items
+                </span>
+
+            </div>
+
+            <div class="ct-product-list">
+
+                @foreach (var item in Model.OrderItems)
+                {
+                    <article class="ct-product"
+                             id="row-@item.Id">
+
+                        <img src="@item.MenuItem.ImageUrl"
+                             alt="@item.MenuItem.Name"
+                             class="ct-product-image" />
+
+                        <div class="ct-product-info">
+
+                            <h3>@item.MenuItem.Name</h3>
+
+                            <span class="ct-unit-price">
+                                @item.Price.ToString("F2") лв. each
+                            </span>
+
+                            <div class="ct-quantity">
+
+                                <button type="button"
+                                        aria-label="Decrease quantity"
+                                        onclick="updateQty(@item.Id, -1)">
+
+                                    <i class="fas fa-minus"></i>
+
+                                </button>
+
+                                <span id="qty-@item.Id">
+                                    @item.Quantity
+                                </span>
+
+                                <button type="button"
+                                        aria-label="Increase quantity"
+                                        onclick="updateQty(@item.Id, 1)">
+
+                                    <i class="fas fa-plus"></i>
+
+                                </button>
+
+                            </div>
+
                         </div>
-                    </td>
-                    <td>
-                        <div class="quantity-controls">
-                            <button class="btn-qty" onclick="updateQty(@item.Id, -1)">-</button>
-                            <span id="qty-@item.Id" class="qty-value">@item.Quantity</span>
-                            <button class="btn-qty" onclick="updateQty(@item.Id, 1)">+</button>
+
+                        <div class="ct-product-right">
+
+                            <strong>
+                                @((item.Price * item.Quantity).ToString("F2")) лв.
+                            </strong>
+
+                            <button type="button"
+                                    class="ct-remove"
+                                    aria-label="Remove item"
+                                    onclick="removeItem(@item.Id)">
+
+                                <i class="far fa-trash-alt"></i>
+
+                            </button>
+
                         </div>
-                    </td>
-                    <td class="cart-price">@item.Price лв.</td>
-                    <td>
-                        <button class="btn-remove" onclick="removeItem(@item.Id)">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+
+                    </article>
+                }
+
+            </div>
+
+            <div class="ct-subtotal">
+
+                <span>Subtotal</span>
+
+                <strong>
+                    @Model.OrderItems.Sum(i => i.Price * i.Quantity).ToString("F2") лв.
+                </strong>
+
+            </div>
+
+            <div class="ct-note">
+
+                <i class="fas fa-info-circle"></i>
+
+                Review your items and delivery details
+                before confirming your order.
+
+            </div>
+
+        </section>
+
+        <!-- Delivery information -->
+
+        <section class="ct-delivery ct-card">
+
+            <div class="ct-section-header">
+
+                <h2>
+                    <i class="fas fa-truck"></i>
+                    Delivery information
+                </h2>
+
+            </div>
+
+            <form asp-controller="Order"
+                  asp-action="SendOrder"
+                  method="post">
+
+                <input type="hidden"
+                       name="orderId"
+                       value="@Model.Id" />
+
+                <div asp-validation-summary="All"
+                     class="ct-validation"></div>
+
+                <div class="ct-field-row">
+
+                    <div class="ct-field">
+
+                        <label for="firstName">First name</label>
+
+                        <input name="FirstName"
+                               id="firstName"
+                               value="@Model.FirstName"
+                               autocomplete="given-name"
+                               required />
+
+                    </div>
+
+                    <div class="ct-field">
+
+                        <label for="lastName">Last name</label>
+
+                        <input name="LastName"
+                               id="lastName"
+                               value="@Model.LastName"
+                               autocomplete="family-name"
+                               required />
+
+                    </div>
+
+                </div>
+
+                <div class="ct-field">
+
+                    <label for="phone">Phone number</label>
+
+                    <input name="Phone"
+                           id="phone"
+                           type="tel"
+                           autocomplete="tel"
+                           value="@Model.Phone"
+                           placeholder="+359..."
+                           required />
+
+                </div>
+
+                <div class="ct-field">
+
+                    <label for="address-input">
+                        Delivery address
+                    </label>
+
+                    <div class="address-autocomplete">
+
+                        <i class="fas fa-map-marker-alt address-input-icon"></i>
+
+                        <input name="Address"
+                               id="address-input"
+                               class="address-input"
+                               value="@Model.Address"
+                               autocomplete="off"
+                               placeholder="Start typing your address..."
+                               required />
+
+                        <div id="address-suggestions"
+                             class="address-suggestions"></div>
+
+                    </div>
+
+                    <input type="hidden"
+                           name="Latitude"
+                           id="address-lat" />
+
+                    <input type="hidden"
+                           name="Longitude"
+                           id="address-lng" />
+
+                </div>
+
+                <div class="map-section">
+
+                    <div class="map-header">
+
+                        <span class="map-title">
+
+                            <i class="fas fa-map"></i>
+                            Delivery location
+
+                        </span>
+
+                        <span id="map-status"
+                              class="map-status">
+
+                            Select a location
+
+                        </span>
+
+                    </div>
+
+                    <div id="delivery-map"></div>
+
+                    <div class="map-hint">
+
+                        <i class="fas fa-hand-pointer"></i>
+
+                        Click on the map or drag the pin
+                        to adjust your delivery location.
+
+                    </div>
+
+                </div>
+
+                <div class="ct-checkout-summary">
+
+                    <div class="ct-total">
+
+                        <div>
+
+                            <span>Total amount</span>
+
+                            <strong>
+                                @Model.OrderItems.Sum(i => i.Quantity * i.Price).ToString("F2") лв.
+                            </strong>
+
+                        </div>
+
+                        <div class="ct-total-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="ct-primary-button ct-checkout">
+
+                        Confirm & Order Now
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
 </div>
 
-<div class="delivery-details">
-    <h3><i class="fas fa-truck"></i> Delivery Information</h3>
-
-    <form asp-action="SendOrder" method="post">
-        <input type="hidden" name="orderId" value="@Model?.Id" />
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>First Name</label>
-                <input name="FirstName" class="form-control" value="@Model?.FirstName" required />
-            </div>
-            <div class="form-group">
-                <label>Last Name</label>
-                <input name="LastName" class="form-control" value="@Model?.LastName" required />
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Phone Number</label>
-            <input name="Phone" type="tel" class="form-control" value="@Model?.Phone" required />
-        </div>
-
-        <div class="form-group">
-            <label>Address</label>
-            <textarea name="Address" class="form-control" rows="2" required>@Model?.Address</textarea>
-        </div>
-
-        <div class="final-checkout-section">
-            <div class="total-display">
-                <span class="total-label">Total Amount:</span>
-                <span class="total-amount">@Model?.OrderItems.Sum(x => x.Quantity * x.Price).ToString("F2") лв.</span>
-            </div>
-            <button type="submit" class="btn-checkout-final">Confirm & Order Now</button>
-        </div>
-    </form>
-</div>
-
-</div>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
+    const initialAddress = @Json.Serialize(Model?.Address ?? "");
+
+    // --- Map setup ---
+    const map = L.map('delivery-map', { scrollWheelZoom: false }).setView([42.6977, 23.3219], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const pinIcon = L.divIcon({
+        className: 'delivery-pin-wrapper',
+        html: '<div class="delivery-pin"><i class="fas fa-utensils"></i></div><div class="delivery-pin-pulse"></div>',
+        iconSize: [36, 46],
+        iconAnchor: [18, 46]
+    });
+
+    let marker = null;
+    const latInput = document.getElementById('address-lat');
+    const lngInput = document.getElementById('address-lng');
+    const mapStatus = document.getElementById('map-status');
+
+    function setPin(lat, lng, statusText, fly = true) {
+        latInput.value = lat.toFixed(7);
+        lngInput.value = lng.toFixed(7);
+
+        if (!marker) {
+            marker = L.marker([lat, lng], { icon: pinIcon, draggable: true }).addTo(map);
+            marker.on('dragend', () => {
+                const pos = marker.getLatLng();
+                latInput.value = pos.lat.toFixed(7);
+                lngInput.value = pos.lng.toFixed(7);
+                setStatus('Locating pin address...', true);
+                fillAddressFromPin(pos.lat, pos.lng, 'Exact pin location saved');
+            });
+        } else {
+            marker.setLatLng([lat, lng]);
+        }
+
+        if (fly) {
+            map.flyTo([lat, lng], Math.max(map.getZoom(), 17), { duration: 1.2 });
+        }
+        setStatus(statusText, true);
+    }
+
+    // --- Reverse geocoding: turn a clicked/dragged point into an address ---
+    async function reverseGeocode(lat, lng) {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat='
+            + lat + '&lon=' + lng;
+        const res = await fetch(url, { headers: { 'Accept-Language': navigator.language || 'en' } });
+        if (!res.ok) return null;
+        return res.json();
+    }
+
+    async function fillAddressFromPin(lat, lng, statusText) {
+        try {
+            const result = await reverseGeocode(lat, lng);
+            if (result && result.display_name) {
+                addressInput.value = result.display_name;
+                lastQuery = result.display_name;
+            }
+        } catch { /* keep whatever address is already there */ }
+        setStatus(statusText, true);
+    }
+
+    // Click anywhere on the map to drop the pin there
+    map.on('click', (e) => {
+        hideSuggestions();
+        setPin(e.latlng.lat, e.latlng.lng, 'Locating pin address...', false);
+        fillAddressFromPin(e.latlng.lat, e.latlng.lng, 'Pin placed on map');
+    });
+
+    function setStatus(text, located) {
+        mapStatus.innerHTML = (located ? '<i class="fas fa-check-circle"></i> ' : '') + text;
+        mapStatus.classList.toggle('located', located);
+    }
+
+    // --- Address autocomplete (OpenStreetMap Nominatim) ---
+    const addressInput = document.getElementById('address-input');
+    const suggestionsBox = document.getElementById('address-suggestions');
+    let debounceTimer = null;
+    let lastQuery = '';
+
+    async function searchAddress(query) {
+        const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q='
+            + encodeURIComponent(query);
+        const res = await fetch(url, { headers: { 'Accept-Language': navigator.language || 'en' } });
+        if (!res.ok) return [];
+        return res.json();
+    }
+
+    function hideSuggestions() {
+        suggestionsBox.innerHTML = '';
+        suggestionsBox.classList.remove('open');
+    }
+
+    function showSuggestions(results) {
+        if (!results.length) { hideSuggestions(); return; }
+        suggestionsBox.innerHTML = '';
+        results.forEach(r => {
+            const item = document.createElement('div');
+            item.className = 'address-suggestion';
+            item.innerHTML = '<i class="fas fa-map-marker-alt"></i><span>' + escapeHtml(r.display_name) + '</span>';
+            item.addEventListener('click', () => {
+                addressInput.value = r.display_name;
+                lastQuery = r.display_name;
+                hideSuggestions();
+                setPin(parseFloat(r.lat), parseFloat(r.lon), 'Address located');
+            });
+            suggestionsBox.appendChild(item);
+        });
+        suggestionsBox.classList.add('open');
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    addressInput.addEventListener('input', () => {
+        const query = addressInput.value.trim();
+        // Typing invalidates the previously pinned coordinates
+        latInput.value = '';
+        lngInput.value = '';
+        setStatus('Pick an address to drop the pin', false);
+
+        clearTimeout(debounceTimer);
+        if (query.length < 3) { hideSuggestions(); return; }
+
+        debounceTimer = setTimeout(async () => {
+            if (query === lastQuery) return;
+            lastQuery = query;
+            try {
+                showSuggestions(await searchAddress(query));
+            } catch { hideSuggestions(); }
+        }, 400);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.address-autocomplete')) hideSuggestions();
+    });
+
+    // If the user already has a saved address, locate it on load
+    if (initialAddress && initialAddress.trim().length > 2) {
+        lastQuery = initialAddress.trim();
+        searchAddress(initialAddress)
+            .then(results => {
+                if (results.length) {
+                    setPin(parseFloat(results[0].lat), parseFloat(results[0].lon), 'Saved address located');
+                }
+            })
+            .catch(() => {});
+    }
 
     function removeItem(orderItemId) {
         if (!confirm("Are you sure?")) return;

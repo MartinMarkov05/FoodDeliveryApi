@@ -20,13 +20,13 @@ public class AccountController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Register(string firstName, string lastName, string email, string password, string role, string username, string phoneNumber, string address)
+    public async Task<IActionResult> Register(string firstName, string lastName, string email, string password, string role, string phoneNumber, string address)
     {
         var user = new ApplicationUser
         {
             FirstName = firstName,
             LastName = lastName,
-            UserName = username,
+            UserName = email,
             Email = email,
             PhoneNumber = phoneNumber,
             Address = address
@@ -39,7 +39,15 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        return Content(string.Join(" | ", result.Errors.Select(e => e.Description)));
+        foreach (var error in result.Errors)
+{
+    ModelState.AddModelError(
+        string.Empty,
+        error.Description
+    );
+}
+
+return View();
     }
 
     [HttpGet]
@@ -48,18 +56,40 @@ public class AccountController : Controller
         return View();
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Login(string username, string password)
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Login(
+    string username,
+    string password)
+{
+    if (string.IsNullOrWhiteSpace(username) ||
+        string.IsNullOrWhiteSpace(password))
     {
-        var result = await _userService.LoginAsync(username, password);
-
-        if (result.Succeeded)
-        {
-            return RedirectToAction("Index", "Home");
-        }
+        ModelState.AddModelError(
+            "",
+            "Please enter your email and password."
+        );
 
         return View();
     }
+
+    var result = await _userService.LoginAsync(
+        username.Trim(),
+        password
+    );
+
+    if (result.Succeeded)
+    {
+        return RedirectToAction("Index", "Home");
+    }
+
+    ModelState.AddModelError(
+        "",
+        "Invalid email or password."
+    );
+
+    return View();
+}
 
     public async Task<IActionResult> Logout()
     {

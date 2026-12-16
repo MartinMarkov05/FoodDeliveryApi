@@ -1,112 +1,578 @@
+
 @using FoodDeliveryApi.Models
 @model FoodDeliveryApi.Models.ApplicationUser
+
 @{
+    ViewData["Title"] = "My Profile";
     Layout = "_Layout";
+
+    var isOwner = User.IsInRole("Owner");
+
+    var fullName = $"{Model.FirstName} {Model.LastName}".Trim();
+
+    var displayName = string.IsNullOrWhiteSpace(fullName)
+        ? Model.UserName ?? "User"
+        : fullName;
+
+    var initials = string.Concat(
+        displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(name => char.ToUpperInvariant(name[0]))
+    );
+
+    var restaurants = Model.Restaurants?.ToList()
+        ?? new List<Restaurant>();
+
+    var validOrders = Model.Orders?
+        .Where(o => o.Status != "Pending")
+        .OrderByDescending(o => o.CreatedAt)
+        .ToList() ?? new List<Order>();
 }
-<link rel="stylesheet" href="/css/ProfilePage.css">
 
-<div class="container">
-    <h1>@Model.UserName</h1>
-    <div class="profile-info">
-        <div class="label">Name:</div>
-        <div class="value">@Model.FirstName  @Model.LastName</div>
+<link rel="stylesheet"
+      href="~/css/ProfilePage.css"
+      asp-append-version="true" />
 
-        <div class="label">Email:</div>
-        <div class="value">@Model.Email</div>
+<div class="account-profile-page">
 
-        <div class="label">Phone:</div>
-        <div class="value">@Model.PhoneNumber</div>
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="ap-back-link">
 
-        <div class="label">Address:</div>
-        <div class="value">@Model.Address</div>
-    </div>
+        <i class="fas fa-arrow-left"></i>
+        Back to home
 
-    @{if(User.IsInRole("Owner")){
-        <h2>Your restaurants</h2>
-    }else{
-        <h2>Order History</h2>
-    }}
-    @{
-        if(User.IsInRole("Owner")){
+    </a>
 
-             <div class="restaurants">
-        @{
-            foreach(Restaurant rest in Model.Restaurants){
-            <a class="restaurant-card" href="/Menu/Menu/@rest.Id">
-                <img src="@rest.ImageUrl" alt="Profile Pic">
-                <div class="restaurant-info">
-                    <h3>@rest.Name</h3>
-                    <p>@rest.Description</p>
-                    <p>@rest.Address</p>
-                    <span>Open: @rest.WorkTime</span>
-                </div>
-            </a>
-            }
-        }
-        
-    </div>
-           
-      
-        }else{
-            <div class="orders">
-                @{
-                    <div class="orders">
-    @{
-       
-        var validOrders = Model.Orders.Where(o => o.Status != "Pending").OrderByDescending(o => o.CreatedAt);
-        
-        if (!validOrders.Any())
-        {
-            <p class="text-muted">You haven't placed any orders yet.</p>
-        }
-        else
-        {
-            foreach (Order order in validOrders)
-            {
-                <div class="order-card-compact @(order.Status == "Delivered" ? "status-completed" : "status-active")">
-                    <div class="order-main-info">
-                        <div class="order-header-row">
-                            <span class="order-id">#@order.Id</span>
-                            <span class="order-date">@order.CreatedAt.ToString("dd MMM, HH:mm")</span>
-                        </div>
-                        
-                        <div class="order-details-row">
-                            <span class="order-items-count">
-                                <i class="fas fa-utensils"></i> @order.OrderItems.Count items
-                            </span>
-                            <span class="order-total-price">
-                                @order.OrderItems.Sum(i => i.Price * i.Quantity).ToString("F2") лв.
-                            </span>
-                        </div>
-                    </div>
+    <!-- Profile Header -->
 
-                    <div class="order-status-section">
-                        <span class="status-pill @order.Status.ToLower()">@order.Status</span>
-                        <a href="/Order/Success/@order.Id" class="view-order-btn">Details</a>
-                    </div>
-                </div>
-            }
-        }
-    }
-</div>
-                }
+    <section class="ap-profile-header">
+
+        <div class="ap-header-decoration">
+            <i class="fas fa-utensils"></i>
+        </div>
+
+        <div class="ap-avatar">
+            @initials
+        </div>
+
+        <div class="ap-header-info">
+
+            <span class="ap-eyebrow">
+                MY ACCOUNT
+            </span>
+
+            <h1>@displayName</h1>
+
+            <div class="ap-role">
+
+                <i class="fas @(isOwner ? "fa-store" : "fa-user")"></i>
+
+                @(isOwner ? "Restaurant owner" : "FoodDelivery customer")
+
             </div>
-        }
-    }
-   
-</div>
-@{
-    if(User.IsInRole("Owner")){
-         <div class="addRestaurant-wrapper">
-    <a asp-controller="Restaurant" asp-action="Create" class="addRestaurant-btn">
-        <i class="fas fa-plus"></i> Add Restaurant
-    </a>
-</div>
-    }
-}
- <div class="logout-wrapper">
-    <a asp-controller="Account" asp-action="Logout" class="logout-btn">
-        <i class="fas fa-sign-out-alt"></i> Logout
-    </a>
+
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post"
+              class="ap-logout-form">
+
+            <button type="submit"
+                    class="ap-logout">
+
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Account Layout -->
+
+    <div class="ap-layout">
+
+        <!-- Personal Information -->
+
+        <aside class="ap-sidebar">
+
+            <div class="ap-info-card">
+
+                <div class="ap-section-heading">
+
+                    <i class="far fa-id-card"></i>
+                    <h2>Personal information</h2>
+
+                </div>
+
+                <div class="ap-info-item">
+
+                    <div class="ap-info-icon">
+                        <i class="far fa-user"></i>
+                    </div>
+
+                    <div class="ap-info-text">
+
+                        <span>Full name</span>
+
+                        <strong>@displayName</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="ap-info-item">
+
+                    <div class="ap-info-icon">
+                        <i class="far fa-envelope"></i>
+                    </div>
+
+                    <div class="ap-info-text">
+
+                        <span>Email address</span>
+
+                        <strong>
+                            @(Model.Email ?? "Not provided")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="ap-info-item">
+
+                    <div class="ap-info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                    <div class="ap-info-text">
+
+                        <span>Phone number</span>
+
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                                ? "Not provided"
+                                : Model.PhoneNumber)
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="ap-info-item">
+
+                    <div class="ap-info-icon">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+
+                    <div class="ap-info-text">
+
+                        <span>Address</span>
+
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(Model.Address)
+                                ? "Not provided"
+                                : Model.Address)
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Account Statistics -->
+
+            <div class="ap-account-summary">
+
+                @if (isOwner)
+                {
+                    <div class="ap-summary-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+
+                    <strong>@restaurants.Count</strong>
+
+                    <span>
+                        @(restaurants.Count == 1
+                            ? "Registered restaurant"
+                            : "Registered restaurants")
+                    </span>
+                }
+                else
+                {
+                    <div class="ap-summary-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+
+                    <strong>@validOrders.Count</strong>
+
+                    <span>Total orders placed</span>
+                }
+
+            </div>
+
+        </aside>
+
+        <!-- Main Account Content -->
+
+        <section class="ap-content">
+
+            @if (isOwner)
+            {
+                <div class="ap-content-header">
+
+                    <div>
+                        <h2>Your restaurants</h2>
+                        <p>Manage your restaurant businesses.</p>
+                    </div>
+
+                    <a asp-controller="Restaurant"
+                       asp-action="Create"
+                       class="ap-add-restaurant">
+
+                        <i class="fas fa-plus"></i>
+                        Add Restaurant
+
+                    </a>
+
+                </div>
+
+                @if (!restaurants.Any())
+                {
+                    <div class="ap-empty-state">
+
+                        <div class="ap-empty-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+
+                        <h3>No restaurants yet</h3>
+
+                        <p>
+                            Add your first restaurant and start
+                            accepting orders on FoodDelivery.
+                        </p>
+
+                        <a asp-controller="Restaurant"
+                           asp-action="Create"
+                           class="ap-primary-link">
+
+                            <i class="fas fa-plus"></i>
+                            Create Restaurant
+
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="ap-restaurants-grid">
+
+                        @foreach (var restaurant in restaurants)
+                        {
+                            <article class="ap-restaurant-card">
+
+                                <a asp-controller="Menu"
+                                   asp-action="Menu"
+                                   asp-route-id="@restaurant.Id"
+                                   class="ap-restaurant-image">
+
+                                    <img src="@restaurant.ImageUrl"
+                                         alt="@restaurant.Name"
+                                         loading="lazy" />
+
+                                </a>
+
+                                <div class="ap-restaurant-body">
+
+                                    <h3>@restaurant.Name</h3>
+
+                                    <p class="ap-restaurant-description">
+                                        @restaurant.Description
+                                    </p>
+
+                                    <div class="ap-restaurant-detail">
+
+                                        <i class="fas fa-location-dot"></i>
+                                        <span>@restaurant.Address</span>
+
+                                    </div>
+
+                                    <div class="ap-restaurant-detail">
+
+                                        <i class="far fa-clock"></i>
+                                        <span>@restaurant.WorkTime</span>
+
+                                    </div>
+
+                                    <div class="ap-restaurant-actions">
+
+                                        <a asp-controller="Menu"
+                                           asp-action="Menu"
+                                           asp-route-id="@restaurant.Id"
+                                           class="ap-manage-restaurant">
+
+                                            Manage restaurant
+                                            <i class="fas fa-arrow-right"></i>
+
+                                        </a>
+
+                                        <a asp-controller="Restaurant"
+                                           asp-action="IncomingOrders"
+                                           asp-route-restaurantId="@restaurant.Id"
+                                           class="ap-dashboard-link"
+                                           title="Incoming orders"
+                                           aria-label="Incoming orders">
+
+                                            <i class="fas fa-receipt"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="ap-content-header">
+
+                    <div>
+                        <h2>Order history</h2>
+                        <p>Track and review your previous orders.</p>
+                    </div>
+
+                    <span class="ap-history-count">
+                        @validOrders.Count orders
+                    </span>
+
+                </div>
+
+                @if (!validOrders.Any())
+                {
+                    <div class="ap-empty-state">
+
+                        <div class="ap-empty-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+
+                        <h3>No orders yet</h3>
+
+                        <p>
+                            Your food delivery journey starts
+                            with your first order.
+                        </p>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="ap-primary-link">
+
+                            Explore restaurants
+                            <i class="fas fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <!-- Order Filters -->
+
+                    <div class="ap-order-filters">
+
+                        <button type="button"
+                                class="ap-filter active"
+                                data-filter="all"
+                                aria-pressed="true">
+
+                            All orders
+
+                        </button>
+
+                        <button type="button"
+                                class="ap-filter"
+                                data-filter="active"
+                                aria-pressed="false">
+
+                            Active
+
+                        </button>
+
+                        <button type="button"
+                                class="ap-filter"
+                                data-filter="completed"
+                                aria-pressed="false">
+
+                            Completed
+
+                        </button>
+
+                    </div>
+
+                    <div class="ap-orders-list">
+
+                        @foreach (var order in validOrders)
+                        {
+                            var completed = order.Status == "Delivered";
+
+                            <article class="ap-order-card"
+                                     data-status="@(completed ? "completed" : "active")">
+
+                                <div class="ap-order-top">
+
+                                    <div class="ap-order-icon">
+
+                                        <i class="fas fa-shopping-bag"></i>
+
+                                    </div>
+
+                                    <div class="ap-order-title">
+
+                                        <h3>Order #@order.Id</h3>
+
+                                        <span>
+                                            @order.CreatedAt.ToString("dd MMM yyyy, HH:mm")
+                                        </span>
+
+                                    </div>
+
+                                    <span class="ap-status @order.Status.ToLowerInvariant()">
+
+                                        <span class="ap-status-dot"></span>
+                                        @order.Status
+
+                                    </span>
+
+                                </div>
+
+                                <div class="ap-order-bottom">
+
+                                    <div class="ap-order-items">
+
+                                        <i class="fas fa-utensils"></i>
+
+                                        @order.OrderItems.Sum(i => i.Quantity) items
+
+                                    </div>
+
+                                    <div class="ap-order-price">
+
+                                        @order.OrderItems.Sum(i => i.Price * i.Quantity).ToString("F2") лв.
+
+                                    </div>
+
+                                    <a asp-controller="Order"
+                                       asp-action="Success"
+                                       asp-route-id="@order.Id"
+                                       class="ap-order-details">
+
+                                        Details
+                                        <i class="fas fa-chevron-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+                        }
+
+                        <div class="ap-filter-empty"
+                             id="filterEmpty"
+                             hidden>
+
+                            <i class="fas fa-inbox"></i>
+
+                            <p>No orders match this filter.</p>
+
+                        </div>
+
+                    </div>
+                }
+            }
+
+        </section>
+
+    </div>
+
 </div>
 
+@section Scripts {
+
+    <script>
+
+        (() => {
+
+            const filters =
+                document.querySelectorAll(".ap-filter");
+
+            const orders =
+                document.querySelectorAll(".ap-order-card");
+
+            const emptyState =
+                document.getElementById("filterEmpty");
+
+            filters.forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    filters.forEach(filter => {
+
+                        filter.classList.remove("active");
+
+                        filter.setAttribute(
+                            "aria-pressed",
+                            "false"
+                        );
+
+                    });
+
+                    button.classList.add("active");
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        "true"
+                    );
+
+                    const selectedFilter =
+                        button.dataset.filter;
+
+                    let visibleCount = 0;
+
+                    orders.forEach(order => {
+
+                        const matches =
+                            selectedFilter === "all" ||
+                            order.dataset.status === selectedFilter;
+
+                        order.hidden = !matches;
+
+                        if (matches) {
+                            visibleCount++;
+                        }
+
+                    });
+
+                    if (emptyState) {
+
+                        emptyState.hidden =
+                            visibleCount !== 0;
+
+                    }
+
+                });
+
+            });
+
+        })();
+
+    </script>
+
+}

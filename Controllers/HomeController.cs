@@ -18,5 +18,24 @@ namespace FoodDeliveryApi.Controllers
             var restaurants = await _restaurantService.GetAllAsync();
             return View(restaurants);
         }
+
+        [HttpGet]
+public IActionResult About()
+{
+    return View();
+}
+
+[HttpGet]
+public IActionResult Contact()
+{
+    return View();
+}
+
+[HttpGet]
+[Authorize]
+public IActionResult Favourites()
+{
+    return View();
+}
     }
 }

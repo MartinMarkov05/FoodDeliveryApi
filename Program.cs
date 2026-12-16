@@ -1,5 +1,6 @@
 using FoodDeliveryApi.Data;
 using FoodDeliveryApi.Models;
+using FoodDeliveryApi.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -30,11 +31,15 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;                
     options.Cookie.IsEssential = true;             
 });
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<RestaurantService>();
 builder.Services.AddScoped<MenuService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<OrderItemService>();
+builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<RazorViewRenderer>();
+builder.Services.AddScoped<ImageStorageService>();
 
 var app = builder.Build();
 

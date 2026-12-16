@@ -1,5 +1,7 @@
 @model FoodDeliveryApi.Models.Restaurant
+
 <link rel="stylesheet" href="/css/CreateRestaurantPage.css">
+
 <div class="create-form-wrapper">
     <h2>Add New Restaurant</h2>
 
@@ -29,7 +31,37 @@
             <input asp-for="ImageUrl" class="form-control" />
         </div>
 
-
-        <button type="submit" class="btn-save">Save Changes</button>
+        <button type="submit" class="btn-save">
+            Save Changes
+        </button>
     </form>
 </div>
+
+@if (TempData["RestaurantCreated"] is true)
+{
+    <div class="success-modal-overlay">
+        <div class="success-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="success-title">
+
+            <div class="success-icon">
+                &#10003;
+            </div>
+
+            <h2 id="success-title">Restaurant Created!</h2>
+
+            <p>
+                Your restaurant has been successfully created
+                and added to the platform.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="success-done-btn">
+                Done
+            </a>
+
+        </div>
+    </div>
+}

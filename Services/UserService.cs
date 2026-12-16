@@ -29,10 +29,26 @@ public class UserService
         return result;
     }
 
-    public async Task<SignInResult> LoginAsync(string username, string password)
+    public async Task<SignInResult> LoginAsync(
+    string username,
+    string password)
+{
+    var user = await _userManager.FindByEmailAsync(
+        username.Trim()
+    );
+
+    if (user == null)
     {
-        return await _signInManager.PasswordSignInAsync(username, password, false, false);
+        return SignInResult.Failed;
     }
+
+    return await _signInManager.PasswordSignInAsync(
+        user,
+        password,
+        isPersistent: false,
+        lockoutOnFailure: true
+    );
+}
 
     public async Task LogoutAsync()
     {

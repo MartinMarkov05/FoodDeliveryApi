@@ -101,7 +101,7 @@ public class OrderService
             .FirstOrDefaultAsync(o => o.Id == orderId);
     }
 
-    public async Task<bool> SendOrderAsync(int orderId, string firstName, string lastName, string phone, string address)
+    public async Task<bool> SendOrderAsync(int orderId, string firstName, string lastName, string phone, string address, double? latitude = null, double? longitude = null)
 {
     var order = await GetOrderByIdAsync(orderId);
 
@@ -112,6 +112,8 @@ public class OrderService
     order.LastName = lastName;
     order.Phone = phone;
     order.Address = address;
+    order.Latitude = latitude;
+    order.Longitude = longitude;
     order.Status = "Placed";
     order.CreatedAt = DateTime.UtcNow;
 

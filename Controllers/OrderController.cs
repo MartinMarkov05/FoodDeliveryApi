@@ -4,6 +4,7 @@ using FoodDeliveryApi.Data;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FoodDeliveryApi.Services;
 
 namespace FoodDeliveryApi.Controllers
 {
@@ -14,11 +15,17 @@ namespace FoodDeliveryApi.Controllers
 
         private readonly OrderItemService _orderItemService;
 
-        public OrderController(UserManager<ApplicationUser> userManager, OrderService orderService, OrderItemService orderItemService)
+        private readonly EmailService _emailService;
+
+        public OrderController(UserManager<ApplicationUser> userManager,
+         OrderService orderService,
+          OrderItemService orderItemService,
+          EmailService emailService)
         {
             _userManager = userManager;
             _orderService = orderService;
             _orderItemService = orderItemService;
+            _emailService = emailService;
         }
 
         [HttpPost]
@@ -112,16 +119,47 @@ namespace FoodDeliveryApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SendOrder(int orderId, string FirstName, string LastName, string Phone, string Address)
+        public async Task<IActionResult> SendOrder(int orderId, string FirstName, string LastName, string Phone, string Address, string? Latitude, string? Longitude)
         {
-            var success = await _orderService.SendOrderAsync(orderId, FirstName, LastName, Phone, Address);
+            // Coordinates come from JS as invariant-culture strings ("42.6977"),
+            // so they are parsed manually instead of relying on culture-sensitive model binding.
+            double? lat = double.TryParse(Latitude, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var latVal) ? latVal : null;
+            double? lng = double.TryParse(Longitude, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var lngVal) ? lngVal : null;
+
+            var success = await _orderService.SendOrderAsync(orderId, FirstName, LastName, Phone, Address, lat, lng);
 
             if (!success)
                 return RedirectToAction("Cart");
 
             HttpContext.Session.Remove("GuestOrderId");
 
+            await TrySendConfirmationEmailAsync(orderId);
+
             return RedirectToAction("Success", new { id = orderId });
+        }
+
+        private async Task TrySendConfirmationEmailAsync(int orderId)
+        {
+            try
+            {
+                var order = await _orderService.GetOrderByIdAsync(orderId);
+                if (order == null) return;
+ 
+                string? customerEmail = null;
+                var userId = _userManager.GetUserId(User);
+                if (userId != null)
+                {
+                    var user = await _userManager.FindByIdAsync(userId);
+                    customerEmail = user?.Email;
+                }
+ 
+                if (!string.IsNullOrWhiteSpace(customerEmail))
+                    await _emailService.SendOrderConfirmationAsync(order, customerEmail);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[OrderController] Email failed: {ex.Message}");
+            }
         }
 
         [HttpGet]

@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../buildMultiTargeting/FoodDeliveryApi.props" />
-</Project>

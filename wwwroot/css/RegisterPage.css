@@ -1,245 +1,350 @@
-.register-form {
-    display: flex;
-    flex-direction: column; /* This stacks them one above the other */
-    gap: 15px; /* Adds space between the rows */
-    margin-top: 20px;
-}
+.fd-register-page {
+    --rg-primary: #ff5722;
+    --rg-text: #202124;
+    --rg-muted: #64748b;
+    --rg-border: #e5e7eb;
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.register-form input, 
-.register-form select {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-.register-btn {
-    background-color: #ff4500;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background 0.3s;
-}
-
-.register-btn:hover {
-    background-color: #e03e00;
-}
-
-.requirements-list {
-    list-style: none;
-    padding: 0;
-    margin-top: 5px;
-    font-size: 0.85rem;
-}
-
-.requirements-list li {
-    transition: color 0.3s;
-}
-
-.invalid { color: #cc0000; }
-.invalid::before { content: "✖ "; }
-
-.valid { color: #008000; }
-.valid::before { content: "✔ "; }
-
-/* Hide the list by default */
-#passwordRequirements {
-    display: none;
-    list-style: none;
-    padding: 10px;
-    margin-top: 5px;
-    font-size: 0.85rem;
-    border: 1px solid #eee;
-    border-radius: 4px;
-    background-color: #fafafa;
-}
-/* Изисквания за паролата */
-.requirements-list {
-    display: none; /* Скрити по подразбиране, JavaScript ще ги покаже */
-    list-style: none;
-    padding: 10px;
-    margin-top: 10px;
-    background: #f8f9fa;
-    border-radius: 8px;
-    font-size: 0.8rem;
-}
-
-.requirements-list li {
-    margin-bottom: 5px;
-    transition: color 0.3s ease;
-}
-
-/* Цветове за валидация */
-.requirements-list li.invalid {
-    color: #a1a1a1;
-}
-
-.requirements-list li.invalid::before {
-    content: "○ ";
-}
-
-.requirements-list li.valid {
-    color: #27ae60;
-    font-weight: 600;
-}
-
-.requirements-list li.valid::before {
-    content: "✓ ";
-}
-
-/* Стилизиране на Select полето, за да съвпада с Input */
-select.form-control {
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1em;
-}
-
-/* 1. Общият контейнер, който ти липсваше */
-.create-form-wrapper {
-    max-width: 500px; /* Малко по-широко за регистрация */
-    margin: 50px auto;
-    padding: 35px;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    font-family: 'Segoe UI', system-ui, sans-serif;
-}
-
-.create-form-wrapper h2 {
-    text-align: center;
-    color: #2d3436;
-    margin-bottom: 30px;
-    font-weight: 700;
-}
-
-/* 2. Твоята форма, адаптирана към стила */
-.register-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label {
-    font-weight: 600;
-    color: #444;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-}
-
-/* 3. Входове и селекти (използваме твоите padding и font, но добавяме стила) */
-.register-form input, 
-.register-form select {
-    padding: 12px 15px;
-    border: 1px solid #dfe6e9;
-    border-radius: 10px;
-    font-size: 16px;
-    background-color: #fcfcfc;
-    transition: all 0.2s ease;
+    max-width: 760px;
     width: 100%;
+    margin: 15px auto 60px;
+}
+
+.fd-register-page * {
     box-sizing: border-box;
 }
 
-.register-form input:focus, 
-.register-form select:focus {
-    outline: none;
-    border-color: #e67e22;
-    background-color: #fff;
-    box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+.rg-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--rg-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 22px;
 }
 
-/* 4. Бутонът - използваме твоя цвят или оранжевия за консистенция */
-.register-btn {
-    background-color: #e67e22; /* Смених го на оранжево за еднаквост, но можеш да върнеш #ff4500 */
-    color: white;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: all 0.3s;
-    margin-top: 10px;
+.rg-back:hover {
+    color: var(--rg-primary);
 }
 
-.register-btn:hover {
-    background-color: #d35400;
-    transform: translateY(-1px);
+.rg-container {
+    background: white;
+    padding: 38px 45px;
+    border: 1px solid var(--rg-border);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.05);
 }
 
-/* 5. Изисквания за паролата - твоята логика с нов дизайн */
-#passwordRequirements {
-    display: none; /* Контролира се от JS */
-    list-style: none;
-    padding: 15px;
-    margin-top: 10px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    font-size: 0.8rem;
-    border: 1px solid #eee;
+.rg-header {
+    text-align: center;
+    margin-bottom: 32px;
 }
 
-.requirements-list li {
-    margin-bottom: 5px;
-    transition: color 0.3s ease;
+.rg-header-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    background: #fff0e8;
+    color: var(--rg-primary);
+    font-size: 27px;
 }
 
-/* Цветове за статус (използваме твоето .invalid/.valid) */
-.invalid { color: #a1a1a1; }
-.invalid::before { content: "○ "; }
-
-.valid { 
-    color: #27ae60 !important; 
-    font-weight: 600; 
-}
-.valid::before { content: "✓ "; }
-
-/* Специално за Select-а */
-select {
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636e72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1em;
+.rg-header h1 {
+    font-size: 30px;
+    color: var(--rg-text);
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-.btn-save {
+.rg-header p {
+    color: var(--rg-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Form fields */
+
+.rg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.rg-field > label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--rg-text);
+}
+
+.rg-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rg-input {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 53px;
+    padding: 0 15px;
+    background: #fafafa;
+    border: 1px solid var(--rg-border);
+    border-radius: 11px;
+    transition: .2s ease;
+}
+
+.rg-input > i {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.rg-input input {
+    flex: 1;
     width: 100%;
-    background-color: #e67e22;
-    color: white;
-    padding: 15px;
+    min-width: 0;
+    height: 51px;
     border: none;
+    background: transparent;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--rg-text);
+}
+
+.rg-input:focus-within {
+    border-color: var(--rg-primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255,87,34,.08);
+}
+
+/* Account types */
+
+.rg-role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rg-role-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px;
+    border: 1px solid var(--rg-border);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.rg-role-card input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.rg-role-card:has(input:checked) {
+    background: #fff5ef;
+    border-color: var(--rg-primary);
+    box-shadow: 0 0 0 1px var(--rg-primary);
+}
+
+.rg-role-card:focus-within {
+    outline: 2px solid var(--rg-primary);
+    outline-offset: 3px;
+}
+
+.rg-role-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--rg-primary);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.rg-role-check {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+}
+
+.rg-role-card:has(input:checked) .rg-role-check {
+    border: 5px solid var(--rg-primary);
+    background: white;
+}
+
+.rg-role-card strong {
+    color: var(--rg-text);
+    font-size: 14px;
+}
+
+.rg-role-card small {
+    color: var(--rg-muted);
+    font-size: 12px;
+}
+
+/* Password validation */
+
+.rg-password-toggle {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.rg-password-panel {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 11px;
+}
+
+.rg-strength-bars {
+    display: flex;
+    gap: 5px;
+}
+
+.rg-strength-bars span {
+    flex: 1;
+    height: 4px;
     border-radius: 10px;
-    font-size: 1rem;
+    background: #e5e7eb;
+    transition: background .2s;
+}
+
+.rg-strength-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--rg-muted);
+    margin: 10px 0 15px;
+}
+
+.rg-requirements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rg-requirements li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--rg-muted);
+}
+
+.rg-requirements li.valid {
+    color: #16a34a;
+}
+
+/* Submit */
+
+.rg-submit {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--rg-primary);
+    color: white;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 10px;
-    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+    transition: .2s ease;
 }
 
-.btn-save:hover {
-    background-color: #d35400;
-    box-shadow: 0 6px 15px rgba(230, 126, 34, 0.3);
-    transform: translateY(-1px);
+.rg-submit:hover {
+    background: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,87,34,.2);
 }
 
-.btn-save:active {
-    transform: translateY(1px);
+.rg-submit:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+.rg-login-link {
+    text-align: center;
+    color: var(--rg-muted);
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.rg-login-link a {
+    color: var(--rg-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rg-validation.validation-summary-valid {
+    display: none;
+}
+
+.rg-validation.validation-summary-errors {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.rg-validation ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .rg-container {
+        padding: 25px 20px;
+    }
+
+    .rg-header h1 {
+        font-size: 25px;
+    }
+
+    .rg-field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .rg-role-card {
+        padding: 14px;
+    }
+
+    .rg-requirements {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fd-register-page * {
+        transition: none;
+    }
 }

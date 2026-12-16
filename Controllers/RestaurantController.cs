@@ -11,7 +11,10 @@ namespace FoodDeliveryApi.Controllers
         private readonly OrderService _orderService;
         private readonly RestaurantService _restaurantService;
 
-        public RestaurantController(UserManager<ApplicationUser> userManager, OrderService orderService, RestaurantService restaurantService)
+        public RestaurantController(
+            UserManager<ApplicationUser> userManager,
+            OrderService orderService,
+            RestaurantService restaurantService)
         {
             _userManager = userManager;
             _orderService = orderService;
@@ -27,6 +30,7 @@ namespace FoodDeliveryApi.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Owner")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Restaurant restaurant)
         {
             var ownerId = _userManager.GetUserId(User);
@@ -37,8 +41,12 @@ namespace FoodDeliveryApi.Controllers
             }
 
             restaurant.OwnerId = ownerId;
+
             await _restaurantService.CreateAsync(restaurant);
-            return View(restaurant);
+
+            TempData["RestaurantCreated"] = true;
+
+            return RedirectToAction(nameof(Create));
         }
 
         [HttpGet]
@@ -46,30 +54,40 @@ namespace FoodDeliveryApi.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var restaurant = await _restaurantService.GetByIdAsync(id);
-            if (restaurant == null) return NotFound();
+
+            if (restaurant == null)
+                return NotFound();
 
             return View(restaurant);
         }
 
         [HttpPost]
-        [Authorize(Roles = "Owner")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Restaurant restaurant)
-        {
-            var restaurantInDb = await _restaurantService.GetByIdAsync(id);
-            if (restaurantInDb == null) return NotFound();
+[Authorize(Roles = "Owner")]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Edit(int id, Restaurant restaurant)
+{
+    var restaurantInDb = await _restaurantService.GetByIdAsync(id);
 
-            var userId = _userManager.GetUserId(User);
-            if (restaurantInDb.OwnerId != userId) return Forbid();
+    if (restaurantInDb == null)
+        return NotFound();
 
-            await _restaurantService.UpdateAsync(id, restaurant);
-            return RedirectToAction("Menu", "Menu", new { id });
-        }
+    var userId = _userManager.GetUserId(User);
+
+    if (restaurantInDb.OwnerId != userId)
+        return Forbid();
+
+    await _restaurantService.UpdateAsync(id, restaurant);
+
+    TempData["RestaurantUpdated"] = true;
+
+    return RedirectToAction(nameof(Edit), new { id });
+}
 
         [HttpGet]
         public async Task<IActionResult> IncomingOrders(int restaurantId)
         {
             var orders = await _orderService.GetIncomingOrdersAsync(restaurantId);
+
             return View(orders);
         }
 
@@ -77,9 +95,12 @@ namespace FoodDeliveryApi.Controllers
         public async Task<IActionResult> UpdateStatus(int orderId, string newStatus)
         {
             var order = await _orderService.GetOrderByIdAsync(orderId);
-            if (order == null) return NotFound();
+
+            if (order == null)
+                return NotFound();
 
             await _orderService.UpdateStatusAsync(orderId, newStatus);
+
             return Ok();
         }
     }

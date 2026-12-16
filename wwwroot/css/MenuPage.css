@@ -1,286 +1,937 @@
 
-#img {
-   width: auto;      /* Снимката сама определя ширината си */
-    max-width: 100%;  /* Но не излиза от екрана */
-    max-height: 250px; /* Ограничаваме само височината, за да не е огромна */
-    height: auto;     /* Поддържа пропорциите автоматично */
-    display: block;
-    margin: 0 auto 20px auto;
-    border-radius: 10px; /* Лека сянка */
+/* =========================================
+   1. PAGE VARIABLES
+========================================= */
+
+.restaurant-menu-page {
+    --menu-primary: #ff5722;
+    --menu-primary-dark: #e64a19;
+    --menu-primary-light: #fff0e8;
+    --menu-text: #202124;
+    --menu-muted: #6b7280;
+    --menu-border: #ece9e5;
+    --menu-surface: #ffffff;
+
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
 }
-.menu-items {
+
+.restaurant-menu-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. BACK NAVIGATION
+========================================= */
+
+.menu-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--menu-muted) !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+}
+
+.menu-back-link:hover {
+    color: var(--menu-primary) !important;
+}
+
+
+/* =========================================
+   3. OWNER DASHBOARD
+========================================= */
+
+.owner-dashboard-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+    margin-bottom: 25px;
+    border: 1px solid #ffddcd;
+    border-radius: 18px;
+    background: #fff5ee;
+}
+
+.owner-dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.owner-dashboard-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--menu-primary);
+    color: white;
+    font-size: 20px;
+}
+
+.owner-dashboard-title h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--menu-text);
+    margin: 0 0 6px;
+}
+
+.owner-dashboard-title p {
+    font-size: 12px;
+    color: var(--menu-muted);
+    margin: 0;
+}
+
+.owner-dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.restaurant-menu-page .btn-dashboard {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 17px;
+    border: 1px solid #f1d8cc;
+    border-radius: 11px;
+    background: white;
+    color: var(--menu-text) !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.restaurant-menu-page .btn-dashboard i {
+    color: var(--menu-primary);
+}
+
+.restaurant-menu-page .btn-dashboard:hover {
+    background: var(--menu-primary);
+    border-color: var(--menu-primary);
+    color: white !important;
+}
+
+.restaurant-menu-page .btn-dashboard:hover i {
+    color: white;
+}
+
+.restaurant-menu-page .btn-dashboard .badge,
+.restaurant-menu-page .btn-dashboard .dot-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: var(--menu-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   4. RESTAURANT HERO
+========================================= */
+
+.restaurant-menu-page .restaurant-header {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--menu-border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.restaurant-cover {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #e9e3dd;
+}
+
+.restaurant-cover > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.restaurant-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.25) 55%,
+        transparent 100%
+    );
+}
+
+.restaurant-cover-content {
+    position: absolute;
+    bottom: 30px;
+    left: 35px;
+    right: 35px;
+    color: white;
+}
+
+.restaurant-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.restaurant-cover-content h1 {
+    color: white;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    margin: 0;
+}
+
+
+/* =========================================
+   5. RESTAURANT INFORMATION
+========================================= */
+
+.restaurant-overview {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 35px;
+}
+
+.menu-eyebrow {
+    display: block;
+    color: var(--menu-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.restaurant-overview-description h2 {
+    color: var(--menu-text);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin: 10px 0;
+}
+
+.restaurant-overview-description p {
+    color: var(--menu-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.restaurant-meta {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 20px;
+    border-left: 1px solid var(--menu-border);
+    padding-left: 30px;
 }
 
-/* Самата карта */
-.menu-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    /* Увеличен padding за повече обем */
-    padding: 25px; 
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    /* Минимална височина, за да са еднакви всички карти */
-    min-height: 150px;
-}
-
-/* Лявата част: Снимка + Текстов блок */
-.menu-info-left {
+.restaurant-meta-item {
     display: flex;
     align-items: center;
-    gap: 15px; /* ТОВА определя разстоянието между снимката и текста */
-    flex-grow: 1; /* Позволява на тази секция да заеме мястото до бутоните */
+    gap: 13px;
 }
 
-/* Снимката на ястието */
-.menu-img {
-   width: 150px; /* Беше 100px */
-    height: 120px; /* Беше 80px */
-    object-fit: cover;
+.restaurant-meta-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
     border-radius: 12px;
-    flex-shrink: 0;/* Пречи на снимката да се свива */
+    background: var(--menu-primary-light);
+    color: var(--menu-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
 }
 
-/* Вертикалното подреждане на името и цената */
-.menu-text-stack {
+.restaurant-meta-item small {
+    display: block;
+    color: var(--menu-muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.restaurant-meta-item strong {
+    color: var(--menu-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   6. MENU HEADER
+========================================= */
+
+.menu-section {
+    margin-top: 45px;
+}
+
+.restaurant-menu-page .menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.menu-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--menu-text);
+    margin: 10px 0 8px;
+}
+
+.menu-header p {
+    color: var(--menu-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.restaurant-menu-page .btn-add-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 20px;
+    background: var(--menu-primary);
+    border: none;
+    border-radius: 12px;
+    color: white !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.18);
+    transition: all 0.2s;
+}
+
+.restaurant-menu-page .btn-add-item:hover {
+    background: var(--menu-primary-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   7. SEARCH BAR
+========================================= */
+
+.menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.menu-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+    border: 1px solid var(--menu-border);
+    border-radius: 13px;
+    background: white;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.menu-search:focus-within {
+    border-color: var(--menu-primary);
+    box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.08);
+}
+
+.menu-search i {
+    color: #9ca3af;
+    font-size: 16px;
+}
+
+.menu-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: var(--menu-text);
+}
+
+.menu-search input::placeholder {
+    color: #9ca3af;
+}
+
+.menu-item-count {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--menu-muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.menu-item-count i {
+    color: var(--menu-primary);
+}
+
+
+/* =========================================
+   8. CATEGORY FILTERS
+========================================= */
+
+.restaurant-menu-page .category-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 28px;
+    padding: 0;
+}
+
+.restaurant-menu-page .category-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid var(--menu-border);
+    border-radius: 30px;
+    background: white;
+    color: var(--menu-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.restaurant-menu-page .category-item i {
+    font-size: 14px;
+}
+
+.restaurant-menu-page .category-item:hover {
+    color: var(--menu-primary);
+    border-color: #ffbfa8;
+    background: var(--menu-primary-light);
+}
+
+.restaurant-menu-page .category-item.active {
+    background: var(--menu-primary);
+    border-color: var(--menu-primary);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.15);
+}
+
+
+/* =========================================
+   9. MENU GRID
+========================================= */
+
+.restaurant-menu-page .menu-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* =========================================
+   10. MENU CARDS
+========================================= */
+
+.restaurant-menu-page .menu-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: white;
+    border: 1px solid var(--menu-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s,
+                box-shadow 0.25s,
+                border-color 0.25s;
+}
+
+.restaurant-menu-page .menu-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffc9b5;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.menu-image-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #f0ece8;
+}
+
+.restaurant-menu-page .menu-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .menu-img {
+    transform: scale(1.06);
+}
+
+.dish-category-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--menu-primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.menu-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+}
+
+.restaurant-menu-page .menu-text-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.restaurant-menu-page .menu-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    color: var(--menu-text);
+    margin: 0;
+}
+
+.menu-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--menu-muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   11. PRICE AND CARD ACTIONS
+========================================= */
+
+.menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+    margin-top: auto;
+    border-top: 1px solid var(--menu-border);
+}
+
+.menu-price-wrapper {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.menu-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    /* Увеличен padding за повече обем */
-    padding: 25px; 
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    /* Минимална височина, за да са еднакви всички карти */
-    min-height: 150px; 
+.menu-price-wrapper small {
+    color: var(--menu-muted);
+    font-size: 10px;
+    font-weight: 500;
 }
 
-/* По-голяма снимка на ястието */
-.menu-img {
-    width: 150px; /* Беше 100px */
-    height: 120px; /* Беше 80px */
-    object-fit: cover;
-    border-radius: 12px;
-    flex-shrink: 0;
+.restaurant-menu-page .menu-price {
+    color: var(--menu-text);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
 }
 
-/* Увеличени шрифтове */
-.menu-name {
+.menu-price > span {
+    color: var(--menu-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.add-to-cart-form {
     margin: 0;
-    font-size: 1.5rem; /* По-голямо заглавие */
-    font-weight: bold;
-    color: #2c3e50;
 }
 
-.menu-price {
-    font-size: 1.2rem; /* По-голяма цена */
-    color: #e67e22;
+.restaurant-menu-page .btn-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 11px;
+    background: var(--menu-primary);
+    color: white;
+    font-size: 12px;
     font-weight: 700;
-    margin-top: 5px;
-}
-
-
-.btn-order {
-    background-color: #e67e22;
-    color: white;
-    border: none;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.2s;
 }
 
-.btn-order:hover {
-    background-color: #d35400;
-}
-
-
-.btn-dashboard {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-    padding: 8px 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-
-.btn-add-item {
-    background-color: #27ae60;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-.owner-dashboard-bar {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    display: flex;
-    gap: 15px;
-    border: 1px dashed #e67e22;
-}
-
-/* Общ стил за всички бутони в действията */
-.menu-actions a, .menu-actions button {
-    text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-    border: none;
-    display: inline-block;
-    cursor: pointer;
-    text-align: center;
-    min-width: 80px;
-}
-
-/* Стил за Edit (Зелен) */
-.edit-link {
-    background-color: #27ae60;
-    color: white !important; /* !important гарантира, че ще презапише цветовете на стандартните линкове */
-    margin-right: 5px;
-}
-
-.edit-link:hover {
-    background-color: #219150;
+.restaurant-menu-page .btn-order:hover {
+    background: var(--menu-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+    box-shadow: 0 5px 15px rgba(255, 87, 34, 0.2);
 }
 
-/* Стил за Delete (Червен) */
-.delete-link {
-    background-color: #e74c3c;
+.restaurant-menu-page .btn-order:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================
+   12. OWNER EDIT AND DELETE BUTTONS
+========================================= */
+
+.restaurant-menu-page .menu-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.restaurant-menu-page .edit-link,
+.restaurant-menu-page .delete-link {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none !important;
+    transition: all 0.2s;
+}
+
+.restaurant-menu-page .edit-link {
+    background: var(--menu-primary-light);
+    color: var(--menu-primary) !important;
+}
+
+.restaurant-menu-page .edit-link:hover {
+    background: var(--menu-primary);
     color: white !important;
 }
 
-.delete-link:hover {
-    background-color: #c0392b;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+.restaurant-menu-page .delete-link {
+    background: #fef2f2;
+    color: #dc2626 !important;
 }
 
-/* Стил за Add to Cart (Оранжев/Син по избор) */
-.btn-order {
-    background-color: #e67e22;
-    color: white;
+.restaurant-menu-page .delete-link:hover {
+    background: #dc2626;
+    color: white !important;
 }
 
-.btn-order:hover {
-    background-color: #d35400;
+
+/* =========================================
+   13. EMPTY MENU STATE
+========================================= */
+
+.menu-empty-state {
+    padding: 60px 25px;
+    text-align: center;
+    border: 1px dashed #ded9d3;
+    border-radius: 20px;
+    background: white;
 }
 
-.menu-header {
+.menu-empty-icon {
     display: flex;
-    justify-content: space-between; /* Заглавие/Филтри вляво, Add бутон вдясно */
     align-items: center;
-    margin-bottom: 20px;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    background: var(--menu-primary-light);
+    color: var(--menu-primary);
+    font-size: 30px;
+}
+
+.menu-empty-state h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--menu-text);
+    margin: 0 0 10px;
+}
+
+.menu-empty-state p {
+    color: var(--menu-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.menu-empty-state button {
+    margin-top: 12px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 11px;
+    background: var(--menu-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-empty-state button:hover {
+    background: var(--menu-primary-dark);
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.restaurant-menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
+    padding: 30px 0 10px;
+    margin-top: 40px;
+    border-top: 1px solid var(--menu-border);
+    color: var(--menu-muted);
+    font-size: 12px;
 }
 
-.menu-controls {
+.restaurant-menu-footer div {
     display: flex;
     align-items: center;
-    gap: 15px; /* Разстояние между Menu, Бутона и Категориите */
+    gap: 9px;
+    color: var(--menu-text);
+    font-weight: 600;
 }
 
-.menu-controls h2 {
+.restaurant-menu-footer i {
+    color: var(--menu-primary);
+}
+
+
+/* =========================================
+   15. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .restaurant-menu-page .menu-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .restaurant-cover {
+        height: 280px;
+    }
+
+    .restaurant-overview {
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .restaurant-meta {
+        padding-left: 25px;
+    }
+
+}
+
+
+/* =========================================
+   16. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .menu-back-link {
+        margin-bottom: 18px;
+    }
+
+    .owner-dashboard-bar {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+    .owner-dashboard-actions {
+        width: 100%;
+    }
+
+    .restaurant-menu-page .btn-dashboard {
+        flex: 1;
+    }
+
+    .restaurant-menu-page .restaurant-header {
+        border-radius: 18px;
+    }
+
+    .restaurant-cover {
+        height: 230px;
+    }
+
+    .restaurant-cover-content {
+        bottom: 22px;
+        left: 22px;
+        right: 22px;
+    }
+
+    .restaurant-cover-content h1 {
+        font-size: 34px;
+    }
+
+    .restaurant-overview {
+        grid-template-columns: 1fr;
+        padding: 23px;
+        gap: 24px;
+    }
+
+    .restaurant-meta {
+        padding: 22px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--menu-border);
+    }
+
+    .menu-section {
+        margin-top: 32px;
+    }
+
+    .restaurant-menu-page .menu-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .menu-header h2 {
+        font-size: 27px;
+    }
+
+    .menu-toolbar {
+        gap: 12px;
+    }
+
+    .menu-item-count {
+        font-size: 11px;
+    }
+
+    .restaurant-menu-page .category-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        gap: 8px;
+        scrollbar-width: thin;
+    }
+
+    .restaurant-menu-page .category-item {
+        flex-shrink: 0;
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+    .restaurant-menu-page .menu-items {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-image-wrapper {
+        height: 240px;
+    }
+
+    .menu-card-content {
+        padding: 20px;
+    }
+
+    .restaurant-menu-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================
+   17. ACCESSIBILITY
+========================================= */
+
+.restaurant-menu-page button:focus-visible,
+.restaurant-menu-page a:focus-visible {
+    outline: 3px solid var(--menu-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .restaurant-menu-page *,
+    .restaurant-menu-page *::before,
+    .restaurant-menu-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+.dish-delete-form {
     margin: 0;
+    display: inline-flex;
 }
 
-.btn-filter {
-    background: #f8f9fa;
-    border: 1px solid #ddd;
-    width: 40px;  /* Еднаква ширина и височина */
-    height: 40px;
-    border-radius: 50%; /* Прави го идеален кръг */
+.dish-delete-form .delete-link {
+    border: none;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    flex-shrink: 0; /* Пречи на бутона да се свива */
-}
-
-.btn-filter:hover {
-    background: #e9ecef;
-    transform: scale(1.05); /* Леко пулсиране при посочване */
-}
-
-
-/* Когато се добави клас .show чрез JS */
-/* Начално състояние - скрито */
-.category-bar {
-    display: flex;
-    gap: 10px;
-    max-width: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Това прави анимацията настрани */
-    white-space: nowrap;
-    align-items: center;
-}
-
-.category-item {
-    background-color: white;       /* Бял фон */
-    border: 1px solid #e67e22;     /* Оранжева рамка */
-    color: #e67e22;                /* Оранжев текст */
-    padding: 6px 18px;
-    border-radius: 20px;           /* Заоблени краища */
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    outline: none;
-}
-
-/* Състояние при кликнат бутон */
-.category-bar.show {
-    max-width: 1000px; /* Достатъчно голямо, за да се разпъне */
-    opacity: 1;
-    margin-left: 10px;
-}
-
-.category-item.active, .category-item:hover {
-    background: #e67e22;
-    color: white;
-}
-
-/* Универсален стил за всички кръгли badge-ове */
-.dot-badge {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    width: 20px;
-    height: 20px;
-    background-color: #ff4b2b; /* Червен цвят */
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    z-index: 10;
-}
-
-/* Правим родителските елементи относителни, за да не "бяга" badge-а */
-.cart-wrapper, .btn-dashboard {
-    position: relative !important;
+    font-family: inherit;
 }

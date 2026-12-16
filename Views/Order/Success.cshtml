@@ -1,60 +1,303 @@
 @model FoodDeliveryApi.Models.Order
+
 @{
-    ViewData["Title"] = "Order Successful";
+    ViewData["Title"] = "Order Confirmation";
+    Layout = "_Layout";
+
+    var status = Model.Status;
+
+    var currentStep = status switch
+    {
+        "Placed" => 1,
+        "Preparing" => 2,
+        "Delivered" => 3,
+        _ => 0
+    };
+
+    var isCancelled =
+        status == "Cancelled" || status == "Canceled";
+
+    var total = Model.OrderItems.Sum(
+        i => i.Price * i.Quantity
+    );
 }
 
-<link rel="stylesheet" href="/css/CartPage.css">
+<link rel="stylesheet"
+      href="~/css/OrderSuccessPage.css"
+      asp-append-version="true" />
 
-<div class="success-container">
-    <div class="success-card">
-        <div class="success-icon">
-            <i class="fas fa-check-circle"></i>
-        </div>
+<div class="fd-order-success">
 
-        <h1>Order Placed Successfully!</h1>
-        <p class="order-number">Order ID: <strong>#@Model.Id</strong></p>
+    <div class="os-container">
 
-        <div class="status-box">
-            <p><i class="fas fa-utensils"></i> Status: <span class="status-badge">@Model.Status</span></p>
-        </div>
+        <div class="os-confirmation @(isCancelled ? "cancelled" : currentStep == 0 ? "neutral" : "")">
 
-        <div class="order-summary-mini">
-            <h3>Delivery to:</h3>
-            <p>@Model.FirstName @Model.LastName</p>
-            <p>@Model.Address</p>
-            <p>@Model.Phone</p>
-        </div>
+            <div class="os-decoration os-decoration-one"></div>
+            <div class="os-decoration os-decoration-two"></div>
 
-        <div class="order-items-list">
-            <h3>Order Details</h3>
-            <div class="items-table">
-                @foreach (var item in Model.OrderItems)
-                {
-                    <div class="item-row">
-                        <span class="item-qty">@item.Quantity x</span>
-                        <span class="item-name">@item.MenuItem.Name</span>
-                        <span class="item-price">@(item.Price * item.Quantity) лв.</span>
-                    </div>
-                }
-                <div class="item-row total-row">
-                    <strong>Total Amount:</strong>
-                    <strong>@Model.OrderItems.Sum(i => i.Price * i.Quantity).ToString("F2") лв.</strong>
-                </div>
+            <div class="os-success-icon">
+
+                <i class="fas @(isCancelled ? "fa-times" : currentStep == 0 ? "fa-receipt" : "fa-check")"></i>
+
             </div>
-        </div>
-        <hr />
 
-        <div class="success-actions">
-            <a asp-controller="Home" asp-action="Index" class="btn-home">
-                <i class="fas fa-home"></i> Back to Home
-            </a>
-            @if (Model.UserId != null)
+            <h1>
+                @(isCancelled
+                    ? "Order cancelled"
+                    : currentStep == 3
+                        ? "Order completed!"
+                        : currentStep > 0
+                            ? "Order confirmed!"
+                            : "Order details")
+            </h1>
+
+            <p>
+                @(isCancelled
+                    ? "This order has been cancelled."
+                    : currentStep > 0
+                        ? "Thank you for ordering with FoodDelivery."
+                        : "Review your order information below.")
+            </p>
+
+            <span class="os-order-id">
+
+                <i class="fas fa-receipt"></i>
+                Order #@Model.Id
+
+            </span>
+
+        </div>
+
+        <div class="os-body">
+
+            <div class="os-status-header">
+
+                <h2>Order status</h2>
+
+                <span class="os-status-badge @(isCancelled ? "cancelled" : currentStep == 0 ? "neutral" : "")">
+
+                    <span></span>
+                    @Model.Status
+
+                </span>
+
+            </div>
+
+            @if (!isCancelled && currentStep > 0)
             {
-                <a asp-action="Profile" asp-controller="Account" class="btn-orders">
-                    <i class="fas fa-list"></i> View My Orders
-                </a>
+                <div class="os-progress">
+
+                    <div class="os-step @(currentStep >= 1 ? "active" : "")">
+
+                        <div class="os-step-icon">
+
+                            <i class="fas @(currentStep > 1 ? "fa-check" : "fa-clipboard-check")"></i>
+
+                        </div>
+
+                        <strong>Order placed</strong>
+
+                        <small>Order received</small>
+
+                    </div>
+
+                    <div class="os-progress-line @(currentStep >= 2 ? "active" : "")"></div>
+
+                    <div class="os-step @(currentStep >= 2 ? "active" : "")">
+
+                        <div class="os-step-icon">
+
+                            <i class="fas @(currentStep > 2 ? "fa-check" : "fa-fire-burner")"></i>
+
+                        </div>
+
+                        <strong>Preparing</strong>
+
+                        <small>Cooking your meal</small>
+
+                    </div>
+
+                    <div class="os-progress-line @(currentStep >= 3 ? "active" : "")"></div>
+
+                    <div class="os-step @(currentStep >= 3 ? "active" : "")">
+
+                        <div class="os-step-icon">
+
+                            <i class="fas fa-box"></i>
+
+                        </div>
+
+                        <strong>Delivered</strong>
+
+                        <small>Order completed</small>
+
+                    </div>
+
+                </div>
+
+                <div class="os-refresh-row">
+
+                    <button type="button"
+                            class="os-refresh"
+                            onclick="location.reload()">
+
+                        <i class="fas fa-rotate-right"></i>
+                        Refresh status
+
+                    </button>
+
+                </div>
             }
 
+            <div class="os-details-grid">
+
+                <!-- Delivery details -->
+
+                <section class="os-details-card">
+
+                    <div class="os-card-heading">
+
+                        <div class="os-card-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+
+                        <h2>Delivery details</h2>
+
+                    </div>
+
+                    <div class="os-detail">
+
+                        <i class="far fa-user"></i>
+
+                        <div>
+
+                            <small>Recipient</small>
+
+                            <strong>
+                                @Model.FirstName @Model.LastName
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="os-detail">
+
+                        <i class="fas fa-map-marker-alt"></i>
+
+                        <div>
+
+                            <small>Delivery address</small>
+
+                            <strong>@Model.Address</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="os-detail">
+
+                        <i class="fas fa-phone"></i>
+
+                        <div>
+
+                            <small>Phone number</small>
+
+                            <strong>@Model.Phone</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Receipt -->
+
+                <section class="os-details-card">
+
+                    <div class="os-card-heading">
+
+                        <div class="os-card-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+
+                        <h2>Order summary</h2>
+
+                    </div>
+
+                    <div class="os-items">
+
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <div class="os-item">
+
+                                <span class="os-item-quantity">
+                                    @item.Quantity x
+                                </span>
+
+                                <span class="os-item-name">
+                                    @item.MenuItem.Name
+                                </span>
+
+                                <strong>
+                                    @((item.Price * item.Quantity).ToString("F2")) лв.
+                                </strong>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="os-total">
+
+                        <span>Total amount</span>
+
+                        <strong>
+                            @total.ToString("F2") лв.
+                        </strong>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div class="os-actions">
+
+                @if (User.Identity?.IsAuthenticated == true &&
+                     Model.UserId != null)
+                {
+                    <a asp-controller="Account"
+                       asp-action="Profile"
+                       class="os-secondary-button">
+
+                        <i class="fas fa-list"></i>
+                        View My Orders
+
+                    </a>
+                }
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="os-primary-button">
+
+                    <i class="fas fa-home"></i>
+                    Back to Home
+
+                </a>
+
+            </div>
+
         </div>
+
     </div>
+
+    <div class="os-footer">
+
+        <i class="fas fa-heart"></i>
+
+        Good food. Great mood.
+
+    </div>
+
 </div>
